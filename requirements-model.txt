@@ -1,0 +1,5 @@
+# Python environment for local Spark-X2.6-4B (versions measured by the author on Apple M3, Python 3.12.12)
+transformers==4.57.1
+torch==2.14.1
+safetensors
+accelerate

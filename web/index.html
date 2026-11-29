@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>押金证据链 DepositTrace</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --ink:#1b2130; --ink2:#3a4356; --muted:#5d6676; --line:#e2e5ea; --soft:#f0f2f5;
+  --accent:#2457c5; --accent-soft:#e8eefb; --ok:#1f7a4d; --ok-soft:#e6f4ec; --warn:#9a5600; --warn-soft:#fdf1df;
+  --bad:#b3261e; --bad-soft:#fbe9e7; --mark:#fff2a8;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 20px;position:sticky;top:0;z-index:5}
+.hrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:650}
+h1 small{font-weight:400;color:var(--muted);margin-left:6px;font-size:13px}
+.tagline{font-size:14px;color:var(--ink2)}
+.tagline i{font-style:normal;color:var(--muted);margin-left:6px}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:var(--soft)}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:7px;font:inherit;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.hrow2{margin-top:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:1px 10px;color:var(--ink2);white-space:nowrap}
+.badge b{color:var(--ink);font-weight:600}
+.badge.syn{background:var(--warn-soft);border-color:#f3d7a6;color:var(--warn)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:transparent;color:var(--muted)}
+main{padding:16px 20px;max-width:1600px;margin:0 auto}
+/* view switch: one page, two levels of detail */
+body:not(.tech) .t-only{display:none !important}
+body.tech .u-only{display:none !important}
+/* summary */
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.summary .lead{font-size:15px}
+.summary .lead b{font-size:18px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{border-radius:10px;padding:6px 12px;background:var(--soft);font-size:13px;color:var(--ink2)}
+.stat b{display:block;font-size:17px;color:var(--ink);font-family:var(--mono)}
+.stat.ok{background:var(--ok-soft)} .stat.ok b{color:var(--ok)}
+.stat.warn{background:var(--warn-soft)} .stat.warn b{color:var(--warn)}
+.stat.bad{background:var(--bad-soft)} .stat.bad b{color:var(--bad)}
+.bound{font-size:13px;color:var(--ink2);flex-basis:100%;border-top:1px solid var(--line);padding-top:8px}
+.grid{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(360px,1.45fr) minmax(360px,1.3fr);gap:14px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
+.panel h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.panel h2 span{font-weight:400;color:var(--muted);font-size:13px}
+.doc{margin-bottom:12px}
+.doc-h{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:2px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
+.doc-h .t-only{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:12px}
+.ln{display:flex;gap:8px;padding:3px 6px;border-radius:6px;font-size:13.5px;cursor:default}
+.ln code{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:46px;padding-top:2px}
+.ln.hl{background:var(--mark);outline:1px solid #e8d36a}
+.ln.new{background:var(--accent-soft)}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;transition:box-shadow .2s}
+.card.dispute{border-left:4px solid var(--warn)}
+.card.changed{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.card-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card-h b{font-size:15px}
+.card-h .id{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400;margin-right:6px}
+.amt{font-family:var(--mono);font-weight:650;font-size:15px}
+.stage{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;background:var(--soft);color:var(--ink2);font-weight:500}
+.stage.ok{background:var(--ok-soft);color:var(--ok)} .stage.warn{background:var(--warn-soft);color:var(--warn)}
+.cmp{display:grid;grid-template-columns:64px 1fr;gap:3px 10px;margin:8px 0 4px;font-size:13.5px}
+.cmp .k{color:var(--muted)}
+.cmp .v{cursor:pointer;border-radius:4px}
+.cmp .v:hover{background:var(--soft)}
+.cmp .none{color:var(--muted)}
+.ev{display:block}
+.ev .kd{font-size:12px;padding:0 6px;border-radius:999px;margin-right:4px;background:var(--soft);color:var(--ink2)}
+.ev .kd.paid_receipt{background:var(--ok-soft);color:var(--ok)}
+.ev .kd.quote,.ev .kd.void_or_unpaid,.ev .kd.dup{background:var(--warn-soft);color:var(--warn)}
+.conflict{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:5px 10px;font-size:13.5px;margin:6px 0}
+.need{font-size:13.5px;margin-top:6px}
+.need .k{color:var(--muted)}
+.need ul{margin:2px 0 0;padding-left:18px}
+.ask{font-size:13.5px;margin-top:4px;color:var(--ink2)}
+.ask .k{color:var(--muted)}
+.tech-box{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{font-size:12px;padding:0 7px;border-radius:999px;border:1px solid var(--line);background:var(--soft)}
+.chip.confirmed{background:var(--ok-soft);border-color:#b8e0c9;color:var(--ok)}
+.chip.partial{background:var(--warn-soft);border-color:#f3d7a6;color:var(--warn)}
+.chip.missing{background:var(--bad-soft);border-color:#f2c3bd;color:var(--bad)}
+.ref{font-family:var(--mono);font-size:11.5px;background:var(--soft);border-radius:4px;padding:0 5px;margin-right:4px}
+.inc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.inc:last-child{border-bottom:0}
+.inc .done{color:var(--ok);font-size:13px;white-space:nowrap}
+.caution{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:13.5px;margin-top:10px}
+.prop{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.evid{font-size:15px;margin:6px 0 8px}
+mark{background:var(--mark);padding:0 2px;border-radius:3px}
+pre.raw{background:#0f1420;color:#d8e1f3;border-radius:8px;padding:8px 10px;font:12px/1.45 var(--mono);white-space:pre-wrap;word-break:break-all;margin:6px 0}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:3px 10px;font-size:14px}
+.kv div:nth-child(odd){color:var(--muted)}
+.flag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:999px;margin:0 4px 4px 0}
+.flag.dup{background:var(--warn-soft);color:var(--warn)}
+.flag.gate{background:var(--bad-soft);color:var(--bad)}
+.flag.rule{background:var(--soft);color:var(--ink2)}
+.flag.spark{background:var(--accent-soft);color:var(--accent)}
+details summary{cursor:pointer;font-size:13px;color:var(--accent);margin-top:6px}
+.decide{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.decide label{display:flex;gap:4px;align-items:center;cursor:pointer}
+select{font:inherit;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:#fff}
+.result{margin-top:12px;border:1px solid #b8e0c9;background:var(--ok-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.result h3{margin:0 0 6px;font-size:14.5px}
+.result table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:6px}
+.result td,.result th{border-bottom:1px solid #cfe6d9;padding:3px 4px;text-align:left}
+.hash{font-family:var(--mono);font-size:11.5px}
+.md{max-width:980px}
+.md table{border-collapse:collapse;margin:8px 0;font-size:13.5px;width:100%}
+.md th,.md td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.md th{background:var(--soft);white-space:nowrap}
+.md blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--ink2)}
+.md h1{font-size:20px}.md h2{font-size:16px;margin-top:20px}.md h3{font-size:14.5px}
+.tabs-r{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.empty{color:var(--muted);font-size:14px}
+table.audit{border-collapse:collapse;width:100%;font-size:13px}
+table.audit td,table.audit th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table.audit td.j{font-family:var(--mono);font-size:11.5px;color:var(--ink2);word-break:break-all}
+.hidden{display:none}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{color:var(--bad);font-size:13.5px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>押金证据链 <small>DepositTrace</small></h1>
+    <span class="tagline">押金有争议？先从证据开始。<i>Disagree on the deposit? Start with the evidence.</i></span>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="视角">
+      <button data-view="user" class="on">用户视角</button>
+      <button data-view="tech">技术视角</button>
+    </div>
+  </div>
+  <div class="hrow hrow2">
+    <div class="badges" id="badges"></div>
+    <span class="spacer"></span>
+    <nav>
+      <button data-tab="work" class="on">逐项核对</button>
+      <button data-tab="reports">报告与沟通稿</button>
+      <button data-tab="audit" class="t-only">Spark 与技能调用记录</button>
+      <button data-tab="prov" class="t-only">来源与评测</button>
+    </nav>
+    <button class="btn ghost" id="reset" title="把演示案件恢复到第 1 版">重置演示</button>
+  </div>
+</header>
+
+<main>
+  <section id="tab-work">
+    <div class="summary" id="summary"></div>
+    <div class="grid">
+      <div class="panel">
+        <h2>原始材料 <span class="t-only">每行有固定编号，Spark 只能引用这些行</span></h2>
+        <div id="docs"></div>
+      </div>
+      <div class="panel">
+        <h2>逐项对照 <span id="ver"></span></h2>
+        <div id="issues"></div>
+        <div class="tech-box t-only">卡片结构（六维覆盖、事实层级、缺口、阶段）来自 SkillHub 技能「安居证环」tenancy-evidence-loop 的案件 schema 1.1；每个版本由技能 validate_case 校验。</div>
+      </div>
+      <div class="panel">
+        <h2>新到的材料 <span class="u-only">逐份加入，由你确认它属于哪一项</span><span class="t-only">本地 Spark 每份材料做一次归项判断</span></h2>
+        <div id="incoming"></div>
+        <div id="pending"></div>
+        <div id="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-reports" class="hidden">
+    <div class="panel">
+      <h2>报告与沟通稿 <span class="u-only">由安居证环生成；沟通草稿在“完整报告”末尾，可直接复制</span><span class="t-only">技能脚本 render_report.py / compare_cases.py 原样输出，未经本工具改写</span></h2>
+      <div class="tabs-r" id="reportList"></div>
+      <div class="md" id="reportBody"></div>
+    </div>
+  </section>
+
+  <section id="tab-audit" class="hidden">
+    <div class="panel">
+      <h2>Spark 与技能调用记录 <span>audit.jsonl，只追加：每次 Spark 原始输出、每次人工决定、每次技能脚本运行</span></h2>
+      <table class="audit"><thead><tr><th>时间</th><th>事件</th><th>内容</th></tr></thead><tbody id="auditBody"></tbody></table>
+    </div>
+  </section>
+  <section id="tab-prov" class="hidden">
+    <div class="panel"><h2>来源与评测 <span>评委可独立核对的安装记录、哈希与评测</span></h2><div class="md" id="provBody"></div></div>
+  </section>
+</main>
+<div id="caption" class="hidden" style="pointer-events:none;position:fixed;left:50%;bottom:116px;transform:translateX(-50%);max-width:1100px;background:rgba(15,20,32,.92);color:#fff;padding:10px 18px;border-radius:10px;font-size:17px;line-height:1.5;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.25)"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KIND = {paid_receipt:"已付款凭证", quote:"报价/估价", void_or_unpaid:"作废/未收款", not_payment:"非付款凭证"};
+const DIM = {current_state:"退租现状", baseline:"入住基线", time_anchor:"时间", notice:"通知", itemization:"金额凭据", closure:"关闭依据"};
+const COV = {confirmed:"已确认", partial:"部分", missing:"缺失", "not-applicable":"不适用", unknown:"未评估"};
+const GATE = {unknown_issue:"建议的项目不存在", quote_not_verbatim:"引用的原文对不上", invalid_json:"输出格式无效", context_not_found:"依据行不存在"};
+let S = null, changed = new Set(), hl = new Set();
+let VIEW = "user";
+try{ VIEW = new URLSearchParams(location.search).get("view") || localStorage.getItem("dt-view") || "user"; }catch(e){}
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+// ---------- lookups ----------
+const lineText = id => { for(const d of S.docs) for(const [i,t] of d.lines) if(i===id) return t; return null; };
+const docOfLine = id => S.docs.find(d => d.lines.some(([i]) => i===id));
+const srcToDoc = sid => { const s = S.case.sources.find(x => x.id===sid); return s?.x_doc_id || null; };
+const area = id => S.case.issues.find(i => i.id===id)?.area || id;
+const userText = s => VIEW==="tech" ? s : String(s).replace(/SRC-\d{3}/g, m => { const d = srcToDoc(m); return d ? `新材料 ${d}` : "该材料"; })
+                                               .replace(/（E\d+-L\d+）/g, "");
+function setView(v){
+  VIEW = v; document.body.classList.toggle("tech", v==="tech");
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.view===v));
+  try{ localStorage.setItem("dt-view", v); }catch(e){}
+  const cur = document.querySelector("nav button.on")?.dataset.tab;
+  if(v==="user" && (cur==="audit" || cur==="prov")) tab("work");
+  if(S) render();
+}
+
+function issueState(i){
+  const L = (S.linked[i.id] || []).filter(x => !x.duplicate);
+  const paid = (i.evidence_coverage||{}).itemization === "confirmed";
+  const quote = !paid && L.some(x => x.kind==="quote");
+  return {paid, quote, none: !paid && !quote, dispute: i.status==="disputed"};
+}
+
+function badges(){
+  const v = S.versions[S.versions.length-1];
+  $("#badges").innerHTML = `<span class="badge syn">全部为合成演示材料</span>
+    <span class="badge t-only">SkillHub <b>${esc(S.skill.coordinate)}</b> v${esc(S.skill.version)} · versionId ${esc(S.skill.versionId)}</span>
+    <span class="badge t-only">本地模型 <b>${esc(S.model.name)}</b> ${esc(S.model.precision)} · rev ${esc(S.model.revision)} · ${S.model.loaded ? "已加载" : "首次调用时加载"}</span>
+    <span class="badge t-only">案件 <b>v${v}</b></span>`;
+  $("#ver").innerHTML = `<span class="u-only">${S.case.issues.length} 项扣款 · 第 ${v} 版</span><span class="t-only">case_v${v}.json · ${S.case.issues.length} issues</span>`;
+}
+
+function renderSummary(){
+  let total=0, paid=0, quote=0, none=0, disp=0;
+  for(const i of S.case.issues){ const a = +S.amounts[i.id]||0, st = issueState(i); total+=a;
+    if(st.paid) paid+=a; else if(st.quote) quote+=a; else none+=a; if(st.dispute) disp++; }
+  $("#summary").innerHTML = `
+    <div class="lead">房东拟从 ${S.deposit ? `<b>${esc(S.deposit)}</b> 元押金中` : "押金中"}扣除 <b>${total}</b> 元，共 ${S.case.issues.length} 项</div>
+    <div class="stats">
+      <div class="stat ok"><b>${paid} 元</b>有实际付款凭证</div>
+      <div class="stat warn"><b>${quote} 元</b>只有报价，未见付款</div>
+      <div class="stat bad"><b>${none} 元</b>还没有凭证</div>
+      <div class="stat ${disp?"warn":""}"><b>${disp} 项</b>与入住记录有出入</div>
+    </div>
+    <div class="bound">本工具只把扣款和证据逐项对齐，<b>不判断责任，也不判断扣款是否合法</b>，不会替你发送任何消息。每条新证据都由你确认后才写入。</div>`;
+}
+
+function renderDocs(){
+  $("#docs").innerHTML = S.docs.map(d => {
+    const isNew = d.doc_id.startsWith("E");
+    const title = isNew ? `新材料 ${d.doc_id}` : (d.label || d.file);
+    return `<div class="doc">
+      <div class="doc-h"><span>${esc(title)}</span><span class="t-only">${esc(d.doc_id)} · ${esc(d.file)}${d.source_id ? " · "+esc(d.source_id) : ""}</span></div>
+      ${d.lines.map(([id,t],k) => `<div class="ln ${hl.has(id)?"hl":""} ${isNew?"new":""} ${!isNew && k===0 && !hl.has(id)?"t-only":""}" id="ln-${esc(id)}" title="${esc(id)}"><code class="t-only">${esc(id)}</code><span>${esc(t)}</span></div>`).join("")}
+    </div>`;}).join("");
+}
+
+function renderIssues(){
+  // disputed items first, then by amount (display order only)
+  const order = S.case.issues.slice().sort((a,b) => (b.status==="disputed") - (a.status==="disputed") || (+S.amounts[b.id]||0) - (+S.amounts[a.id]||0));
+  $("#issues").innerHTML = order.map(i => {
+    const cov = i.evidence_coverage || {}, st = issueState(i), c = S.compare[i.id] || {};
+    const stage = st.dispute ? `<span class="stage warn">有争议</span>` : st.paid ? `<span class="stage ok">凭证已对上</span>` : `<span class="stage">待补证</span>`;
+    const row = (k, id) => id ? `<div class="k">${k}</div><div class="v" data-ln="${esc(id)}">${esc(lineText(id) || id)}</div>` : "";
+    const ev = (S.linked[i.id] || []).map(x => `<span class="ev" data-ln="${esc(x.line)}"><span class="kd ${x.duplicate?"dup":esc(x.kind)}">${x.duplicate ? "重复转发，不计金额" : KIND[x.kind]||esc(x.kind)}</span>${esc(lineText(x.line) || x.line)}</span>`).join("");
+    const conflictGaps = (i.evidence_gaps||[]).filter(g => /入住时已有/.test(g));
+    const otherGaps = (i.evidence_gaps||[]).filter(g => !/入住时已有/.test(g));
+    return `<div class="card ${st.dispute?"dispute":""} ${changed.has(i.id)?"changed":""}" id="card-${esc(i.id)}">
+      <div class="card-h"><b><span class="id t-only">${esc(i.id)}</span>${esc(i.area)}${stage}</b><span class="amt">${esc(S.amounts[i.id])} 元</span></div>
+      <div class="cmp">
+        ${row("房东扣款", c.claim)}${row("入住时", c.baseline)}${row("退租时", c.checkout)}
+        <div class="k">付款凭证</div><div>${ev || `<span class="none">还没有</span>`}</div>
+      </div>
+      ${conflictGaps.map(g => `<div class="conflict">与入住记录有出入：${esc(userText(g))}</div>`).join("")}
+      ${otherGaps.length ? `<div class="need"><span class="k">还缺：</span><ul>${otherGaps.map(g=>`<li>${esc(userText(g))}</li>`).join("")}</ul></div>` : `<div class="need"><span class="k">还缺：</span>暂无</div>`}
+      ${i.requested_resolution ? `<div class="ask"><span class="k">请对方提供：</span>${esc(i.requested_resolution)}</div>` : ""}
+      <div class="tech-box t-only">
+        <div>${esc(i.observation)}</div>
+        <div class="chips">${Object.keys(DIM).map(k => { const v = cov[k] || "unknown"; const cl = ["confirmed","partial","missing"].includes(v)?v:"";
+          return `<span class="chip ${cl}">${DIM[k]}：${COV[v]||esc(v)}</span>`;}).join("")}</div>
+        <div>source_refs：${i.source_refs.map(r=>`<span class="ref">${esc(r)}</span>`).join("")} · status <span class="ref">${esc(i.status)}</span> · fact_type <span class="ref">${esc(i.fact_type)}</span></div>
+      </div>
+    </div>`;}).join("");
+}
+
+function renderIncoming(){
+  $("#incoming").innerHTML = S.incoming.map(f => `
+    <div class="inc"><span><span class="u-only">${esc(f.preview)}</span><span class="t-only">${esc(f.file)}</span></span>
+      ${f.registered ? `<span class="done">已加入</span>` : `<button class="btn" data-add="${esc(f.file)}" ${S.pending?"disabled":""}>加入</button>`}
+    </div>`).join("");
+  document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => addIncoming(b.dataset.add, b));
+}
+
+function highlightQuote(text, quote){
+  if(!quote || !text.includes(quote)) return esc(text);
+  const i = text.indexOf(quote);
+  return esc(text.slice(0,i)) + "<mark>" + esc(quote) + "</mark>" + esc(text.slice(i+quote.length));
+}
+function issueOptions(sel){
+  return `<option value="NONE" ${sel==="NONE"?"selected":""}>不归到任何一项</option>` +
+    S.case.issues.map(i => `<option value="${esc(i.id)}" ${sel===i.id?"selected":""}>${VIEW==="tech"?esc(i.id)+" ":""}${esc(i.area)}</option>`).join("");
+}
+function kindOptions(sel){ return Object.entries(KIND).map(([k,v]) => `<option value="${k}" ${sel===k?"selected":""}>${v}</option>`).join(""); }
+
+function renderPending(){
+  const P = S.pending;
+  if(!P){ $("#pending").innerHTML = ""; return; }
+  $("#pending").innerHTML = `<div class="caution">下面是本地模型 Spark 的建议，<b>可能出错</b>。请对照左侧原文，再选择接受、改正或不归项。</div>
+    <div class="t-only" style="font-size:12.5px;color:var(--muted);margin-top:6px">${esc(P.incoming.file)} → ${esc(P.incoming.doc_id)} · SHA-256 <span class="hash">${esc(P.incoming.sha256.slice(0,16))}…</span></div>` +
+  P.proposals.map((p,ix) => {
+    const pr = p.proposal, isNone = pr.issue==="NONE";
+    const src = pr.source==="rule" ? `<span class="flag rule"><span class="u-only">原文直接写出了项目名</span><span class="t-only">规则捷径：原文含完整物品名，未调用 Spark</span></span>`
+                                   : `<span class="flag spark">本地 Spark 建议 · ${esc(p.spark.latency_s)} 秒</span>`;
+    const gates = (pr.gate||[]).filter(g=>!g.startsWith("kind_override")).map(g=>`<span class="flag gate"><span class="u-only">${esc(GATE[g]||"原文校验未通过")}，已改为不归项</span><span class="t-only">gate: ${esc(g)}</span></span>`).join("");
+    const kov = (pr.gate||[]).filter(g=>g.startsWith("kind_override")).map(g=>`<span class="flag rule"><span class="u-only">原文含“未付款/报价”等字样，类型按规则修正</span><span class="t-only">${esc(g)}</span></span>`).join("");
+    const dupDoc = p.duplicate_of_line ? (docOfLine(p.duplicate_of_line)?.doc_id || p.duplicate_of_line) : "";
+    const ctx = pr.context ? `<span class="v" data-ln="${esc(pr.context)}" style="cursor:pointer"><span class="t-only ref">${esc(pr.context)}</span>${esc(lineText(pr.context) ? "“"+lineText(pr.context)+"”" : "")}</span>` : `<span style="color:var(--muted)">（没有引用其他材料）</span>`;
+    return `<div class="prop" data-ix="${ix}">
+      <div>${src}${p.duplicate_of_line?`<span class="flag dup">与已加入的${esc(dupDoc)}内容相同，不会重复计金额</span>`:""}${gates}${kov}</div>
+      <div class="evid"><code class="t-only ref">${esc(p.line_id)}</code> ${highlightQuote(p.text, pr.quote)}</div>
+      <div class="kv">
+        <div>建议归到</div><div><b>${isNone ? "不归到任何一项" : `<span class="t-only">${esc(pr.issue)} </span>${esc(area(pr.issue))}`}</b></div>
+        <div>凭证类型</div><div>${KIND[pr.kind]||esc(pr.kind)}</div>
+        <div>依据</div><div>${ctx}</div>
+      </div>
+      ${p.spark.raw ? `<details ${VIEW==="tech"?"open":""}><summary>Spark 原始输出${VIEW==="tech"?"（未经修改）":""}</summary><pre class="raw">${esc(p.spark.raw)}</pre><div class="t-only" style="font-size:12.5px;color:var(--muted)">输入 ${esc(p.spark.input_tokens)} tokens · 输出 ${esc(p.spark.output_tokens)} tokens · 贪心解码 · thinking 关闭 · 引用原文须逐字存在，否则改为不归项</div></details>` : ""}
+      <div class="decide">
+        <label><input type="radio" name="a${ix}" value="accept" ${!isNone?"checked":""}> 接受</label>
+        <label><input type="radio" name="a${ix}" value="correct"> 改为</label>
+        <select data-issue="${ix}">${issueOptions(pr.issue)}</select>
+        <select data-kind="${ix}">${kindOptions(pr.kind)}</select>
+        <label><input type="radio" name="a${ix}" value="reject" ${isNone?"checked":""}> 不归到任何一项</label>
+      </div>
+    </div>`;}).join("") +
+  `<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" id="commit">确认，更新案件</button><span class="t-only" style="font-size:12.5px;color:var(--muted)">写入 case_v(n+1)，再运行 validate_case / compare_cases / render_report</span></div><div class="err" id="perr"></div>`;
+  document.querySelectorAll("select[data-issue],select[data-kind]").forEach(s => s.onchange = () => {
+    const ix = s.dataset.issue ?? s.dataset.kind; document.querySelector(`input[name=a${ix}][value=correct]`).checked = true; });
+  $("#commit").onclick = commit;
+}
+
+function flash(id){
+  hl = new Set([id]); renderDocs();
+  const el = document.getElementById("ln-"+id); if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-ln]"); if(t) flash(t.dataset.ln); });
+
+async function addIncoming(file, btn){
+  btn.disabled = true; btn.innerHTML = `<span class="spin" style="border-color:var(--accent);border-right-color:transparent"></span>Spark 判断中…`;
+  try{ await api("/api/incoming", {file}); LAST = null; $("#result").innerHTML=""; changed.clear(); await load(); }
+  catch(e){ btn.disabled=false; btn.textContent="重试"; alert(e.message); }
+}
+
+let LAST = null;
+function renderResult(){
+  const r = LAST; if(!r){ $("#result").innerHTML = ""; return; }
+  const others = Object.keys(r.issue_hashes).filter(id => !r.summary.targets.includes(id));
+  const rows = Object.entries(r.issue_hashes).map(([id,[a,b2]]) => `<tr><td>${esc(id)}</td><td>${a===b2?"未变化":"<b>已更新</b>"}</td><td class="hash">${esc(a.slice(0,12))}… → ${esc(b2.slice(0,12))}…</td></tr>`).join("");
+  const ch = r.summary.changes.map(c => {
+    const dup = /重复/.test(c.gap_added||"");
+    const what = dup ? "重复转发的凭证，已记下，不重复计金额"
+      : c.kind==="paid_receipt" ? `已付款凭证 ${esc(c.amount ?? "未写明")} 元，扣款 ${esc(c.claimed)} 元${c.itemization[1]==="confirmed" ? "，金额一致 → 凭证已对上" : "，金额不一致或无法核对"}`
+      : c.kind==="quote" ? "只是报价，不是付款凭证 → 仍缺实际凭证"
+      : c.kind==="void_or_unpaid" ? "作废或未收款 → 仍缺实际凭证" : "不是付款凭证 → 仍缺实际凭证";
+    return `<li><b>${esc(area(c.issue))}</b>：${what}</li>`; }).join("");
+  const rn = {brief:"行动卡", full:"完整报告（含沟通草稿）", share:"隐私分享版", change:"本次变化"};
+  $("#result").innerHTML = `<div class="result">
+    <h3>已更新案件（第 ${r.summary.to_version} 版，旧版本保留）</h3>
+    ${ch ? `<ul style="margin:4px 0;padding-left:18px">${ch}</ul>` : `<div>没有修改任何扣款项，这份材料只作为记录保存。</div>`}
+    <div>${others.length ? `其他 ${others.length} 项<b>没有被改动</b>。` : ""}</div>
+    <div class="t-only" style="margin-top:6px">安居证环 validate_case：错误 ${esc(r.validate.summary?.errors ?? r.validate.errors ?? "?")}，警告 ${esc(r.validate.summary?.warnings ?? r.validate.warnings ?? "?")} · compare_cases：问题修改 ${esc(r.compare?.issues_changed)}、来源新增 ${esc(r.compare?.sources_added)} · 新来源 ${esc(r.summary.source_added)}
+      <table><tr><th>扣款项</th><th>本次</th><th>规范化 JSON SHA-256（前 → 后）</th></tr>${rows}</table></div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${["brief","full","share","change"].filter(k=>r.reports[k]).map(k => `<button class="btn" data-rep="${esc(r.reports[k])}">${rn[k]}</button>`).join("")}</div>
+  </div>`;
+  document.querySelectorAll("[data-rep]").forEach(e => e.onclick = () => { tab("reports"); showReport(e.dataset.rep); });
+}
+
+async function commit(){
+  const P = S.pending, b = $("#commit");
+  const decisions = P.proposals.map((p,ix) => {
+    const action = document.querySelector(`input[name=a${ix}]:checked`)?.value || "reject";
+    let issue = p.proposal.issue, kind = p.proposal.kind;
+    if(action==="correct"){ issue = document.querySelector(`select[data-issue="${ix}"]`).value; kind = document.querySelector(`select[data-kind="${ix}"]`).value; }
+    if(action==="reject") issue = "NONE";
+    return {line_id:p.line_id, action, issue, kind};
+  });
+  b.disabled = true; b.innerHTML = `<span class="spin"></span>正在更新并生成报告…`;
+  try{
+    LAST = await api("/api/decide", {decisions});
+    changed = new Set(LAST.summary.targets);
+    await load();
+  }catch(e){ $("#perr").textContent = e.message; b.disabled=false; b.textContent="确认，更新案件"; }
+}
+
+// ---------- minimal markdown (escaped first) ----------
+function inline(s){
+  return esc(s.replace(/\\([\\`*_{}\[\]()#+\-.!|<>~])/g,"$1")).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+}
+function md(src){
+  const L = src.split("\n"); let h = "", i = 0;
+  const cells = l => l.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim());
+  while(i < L.length){
+    const l = L[i];
+    if(/^\s*\|/.test(l) && i+1 < L.length && /^\s*\|[\s:|-]+\|\s*$/.test(L[i+1])){
+      const hd = cells(l); i += 2; let rows = "";
+      while(i < L.length && /^\s*\|/.test(L[i])){ rows += "<tr>"+cells(L[i]).map(c=>`<td>${inline(c)}</td>`).join("")+"</tr>"; i++; }
+      h += `<table><tr>${hd.map(c=>`<th>${inline(c)}</th>`).join("")}</tr>${rows}</table>`; continue;
+    }
+    let m;
+    if((m = l.match(/^(#{1,4})\s+(.*)/))){ h += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; }
+    else if(/^>\s?/.test(l)){ let b=[]; while(i<L.length && /^>\s?/.test(L[i])){ b.push(inline(L[i].replace(/^>\s?/,""))); i++; } h += `<blockquote>${b.join("<br>")}</blockquote>`; continue; }
+    else if(/^\s*([-*]|\d+\.)\s+/.test(l)){ let b=[]; const ol=/^\s*\d+\./.test(l); while(i<L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])){ b.push(`<li>${inline(L[i].replace(/^\s*([-*]|\d+\.)\s+/,""))}</li>`); i++; } h += ol?`<ol>${b.join("")}</ol>`:`<ul>${b.join("")}</ul>`; continue; }
+    else if(/^---+$/.test(l.trim())){ h += "<hr>"; }
+    else if(l.trim()){ h += `<p>${inline(l)}</p>`; }
+    i++;
+  }
+  return h;
+}
+let CUR_REPORT = null;
+async function showReport(name){
+  CUR_REPORT = name;
+  const r = await api("/api/report?name="+encodeURIComponent(name));
+  document.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("primary", b.dataset.r===name));
+  $("#reportBody").innerHTML = `<div class="t-only" style="font-size:12.5px;color:var(--muted);margin-bottom:6px">${esc(name)}</div>` + md(r.text);
+  if(/^full_/.test(name) && VIEW==="user"){ const h = [...document.querySelectorAll("#reportBody h2")].find(x => /沟通/.test(x.textContent)); if(h) h.style.background = "var(--mark)"; }
+}
+function renderReports(){
+  const v = x => +(x.match(/v(\d+)\.md$/)||[0,0])[1];
+  const names = S.reports.slice().sort((a,b)=> v(b)-v(a) || a.localeCompare(b));
+  const latest = names.length ? v(names[0]) : 0;
+  const rn = {brief:"行动卡", full:"完整报告（含沟通草稿）", share:"隐私分享版", change:"本次变化"};
+  const userBtns = ["brief","full","share","change"].map(k => names.find(n => n.startsWith(k+"_") && v(n)===latest)).filter(Boolean)
+    .map(n => `<button class="btn u-only" data-r="${esc(n)}">${rn[n.split("_")[0]]}</button>`).join("");
+  const techBtns = names.map(n => `<button class="btn t-only" data-r="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#reportList").innerHTML = names.length ? userBtns + techBtns : "";
+  document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => showReport(b.dataset.r));
+  if(!names.length) $("#reportBody").innerHTML = `<p class="empty">确认第一份新材料后，这里会生成安居证环的行动卡、完整报告（含可复制的沟通草稿）和隐私分享版。</p>`;
+  else if(CUR_REPORT && names.includes(CUR_REPORT)) document.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("primary", b.dataset.r===CUR_REPORT));
+}
+function renderAudit(){
+  $("#auditBody").innerHTML = S.audit.slice().reverse().map(a => {
+    const {at, event, ...rest} = a;
+    return `<tr><td style="white-space:nowrap">${esc(at.replace("T"," ").slice(0,19))}</td><td>${esc(event)}</td><td class="j">${esc(JSON.stringify(rest)).slice(0,900)}</td></tr>`;
+  }).join("");
+}
+function tab(t){
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab===t));
+  ["work","reports","audit","prov"].forEach(x => $("#tab-"+x).classList.toggle("hidden", x!==t));
+  if(t==="prov") renderProv();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => setView(b.dataset.view));
+$("#reset").onclick = async () => { if(confirm("把演示案件恢复到第 1 版？（只影响工作副本 runs/workbench_case）")){ await api("/api/reset",{}); changed.clear(); LAST=null; CUR_REPORT=null; $("#reportBody").innerHTML=""; await load(); } };
+
+async function renderProv(){
+  const P = await api("/api/provenance");
+  const f = a => a ? `${a[0]}/${a[1]}` : "—";
+  const arms = {skill_only:"技能单独运行", rule:"强规则", spark_plain:"普通 Spark", spark_guided:"技能指导 Spark", system:"完整系统"};
+  const tbl = sp => P.eval[sp] ? `<table><tr><th>臂</th><th>归项正确</th><th>错误归项</th><th>无法归项识别</th><th>应归项覆盖</th><th>凭证类型正确</th><th>两项都对</th><th>中位延迟/行</th></tr>${Object.entries(arms).map(([k,n]) => { const m=P.eval[sp][k]; return `<tr><td>${n}</td><td>${f(m.link_correct)}</td><td>${m.wrong_link}</td><td>${f(m.unassigned_detect)}</td><td>${f(m.coverage)}</td><td>${f(m.kind_correct)}</td><td>${f(m.both_correct)}</td><td>${m.median_latency_s==null?"—":m.median_latency_s+" s"}</td></tr>`;}).join("")}</table>` : "<p>无</p>";
+  $("#provBody").innerHTML = `
+   <h3>分工</h3><table>
+   <tr><th>本地 Spark-X2.6-4B</th><td>每条新证据只做一个判断：属于哪一项扣款（或不归项）、是不是实际付款凭证；逐字引用原文。</td></tr>
+   <tr><th>程序</th><td>逐行编号；校验引用是否逐字存在；识别重复凭证；按金额核对；只改被确认的那一项并用哈希证明其他项未变。</td></tr>
+   <tr><th>SkillHub 安居证环</th><td>案件 schema（争议状态、六维覆盖、缺口、希望的解决、沟通记录）；validate_case、compare_cases、render_report（行动卡 / 完整报告 / 沟通草稿 / 分享版）。</td></tr>
+   <tr><th>人</th><td>对每条建议接受、改正或不归项；没有确认，任何建议都不会写入。</td></tr></table>
+   <h3>SkillHub 技能</h3><table>
+   <tr><th>坐标</th><td>${esc(P.skill.namespace)}/${esc(P.skill.slug)} · v${esc(P.skill.version)} · versionId ${esc(P.skill.versionId)}</td></tr>
+   <tr><th>包指纹</th><td><code>${esc(P.skill.fingerprint)}</code></td></tr>
+   <tr><th>安装命令</th><td><code>${esc(P.install_command)}</code><br>${esc(P.cli)}</td></tr>
+   <tr><th>安装结果</th><td><code>${esc(JSON.stringify(P.install_log))}</code></td></tr>
+   <tr><th>文件校验</th><td>${esc(P.hash_check)}</td></tr>
+   <tr><th>技能自带评测</th><td>${esc(P.native_evals.join(" "))}</td></tr></table>
+   <h3>本地模型</h3><table>${Object.entries(P.model).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>
+   <h3>归项评测：HELD-OUT（12 案 15 行，冻结后只运行一次）</h3>${tbl("heldout")}
+   <h3>归项评测：DEV（10 案 13 行，用于设计）</h3>${tbl("dev")}
+   <p>全部为原创合成材料；作者与规则、提示词作者相同；样本小，只运行一次。详见 eval/HELDOUT_RESULTS.md。</p>`;
+}
+window.caption = (t) => { const c=$("#caption"); if(!t){c.classList.add("hidden");return;} c.innerHTML=t; c.classList.remove("hidden"); };
+window.setView = setView;
+window.dtState = () => S;
+
+function render(){ badges(); renderSummary(); renderDocs(); renderIssues(); renderIncoming(); renderPending(); renderResult(); renderReports(); renderAudit(); }
+async function load(){
+  S = await api("/api/case");
+  if(S.pending){ hl = new Set(S.pending.proposals.map(p=>p.proposal.context).filter(Boolean).concat(S.pending.proposals.map(p=>p.line_id))); }
+  render();
+}
+setView(VIEW);
+load();
+</script>
+</body>
+</html>

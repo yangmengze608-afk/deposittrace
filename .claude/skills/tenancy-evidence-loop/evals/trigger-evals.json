@@ -1,0 +1,207 @@
+{
+  "skill_name": "tenancy-evidence-loop",
+  "description_version": "2.1.0",
+  "queries": [
+    {
+      "id": "T01",
+      "query": "刚入住发现墙边发黑，怎么留证并补充验房清单？",
+      "should_trigger": true
+    },
+    {
+      "id": "T02",
+      "query": "退租时房东说要扣押金，我有照片和聊天，帮我整理证据。",
+      "should_trigger": true
+    },
+    {
+      "id": "T03",
+      "query": "租的房子漏水，物业一直拖，帮我做维修时间线和通知稿。",
+      "should_trigger": true
+    },
+    {
+      "id": "T04",
+      "query": "明天交房，钥匙、门卡、表计和家具怎么逐项确认？",
+      "should_trigger": true
+    },
+    {
+      "id": "T05",
+      "query": "landlord sent a deposit deduction with no itemized evidence; organize my lease, photos and messages",
+      "should_trigger": true
+    },
+    {
+      "id": "T06",
+      "query": "墙面问题我只有几张图，缺什么角度才能和入住时对照？",
+      "should_trigger": true
+    },
+    {
+      "id": "T07",
+      "query": "房屋维修后怎么复拍、归档原图并确认问题关闭？",
+      "should_trigger": true
+    },
+    {
+      "id": "T08",
+      "query": "租房清单上写完好，但入住当天已经破损，怎么形成双方可确认的补充项？",
+      "should_trigger": true
+    },
+    {
+      "id": "T09",
+      "query": "我收到一堆退租照片、发票和聊天导出，想做一个可分享但隐藏地址的证据包。",
+      "should_trigger": true
+    },
+    {
+      "id": "T10",
+      "query": "房东让我签退房清单，我担心遗漏，先帮我把争议项和证据缺口列出来。",
+      "should_trigger": true
+    },
+    {
+      "id": "N01",
+      "query": "帮我比较两套出租房哪个采光和通勤更好。",
+      "should_trigger": false
+    },
+    {
+      "id": "N02",
+      "query": "起草一份通用住宅租赁合同模板。",
+      "should_trigger": false
+    },
+    {
+      "id": "N03",
+      "query": "计算买房贷款每月还款额。",
+      "should_trigger": false
+    },
+    {
+      "id": "N04",
+      "query": "帮我找本周末最便宜的搬家公司。",
+      "should_trigger": false
+    },
+    {
+      "id": "N05",
+      "query": "总结这份租约的所有条款，不涉及验房、维修、交接或押金。",
+      "should_trigger": false
+    },
+    {
+      "id": "N06",
+      "query": "我自己装修的房子要做竣工验收清单。",
+      "should_trigger": false
+    },
+    {
+      "id": "N07",
+      "query": "酒店退房时信用卡预授权还没解除。",
+      "should_trigger": false
+    },
+    {
+      "id": "N08",
+      "query": "汽车租赁公司扣了车辆押金，帮我投诉。",
+      "should_trigger": false
+    },
+    {
+      "id": "N09",
+      "query": "把旅游照片按日期重命名并做相册。",
+      "should_trigger": false
+    },
+    {
+      "id": "N10",
+      "query": "解释什么是 SHA-256。",
+      "should_trigger": false
+    },
+    {
+      "id": "T11",
+      "query": "物业补了维修完成单，只更新漏水那一项并和旧版做差异。",
+      "should_trigger": true
+    },
+    {
+      "id": "T12",
+      "query": "这两个租房案件 JSON 哪些来源和问题状态变了？",
+      "should_trigger": true
+    },
+    {
+      "id": "T13",
+      "query": "房屋维修后要保留什么复查材料才能把问题关闭？",
+      "should_trigger": true
+    },
+    {
+      "id": "T14",
+      "query": "把退租证据做成隐藏地址、私人账号和门禁码的分享版。",
+      "should_trigger": true
+    },
+    {
+      "id": "N11",
+      "query": "帮我比较两版产品需求文档具体改了什么。",
+      "should_trigger": false
+    },
+    {
+      "id": "N12",
+      "query": "我准备买二手房，给我一个专业收房验房清单。",
+      "should_trigger": false
+    },
+    {
+      "id": "N13",
+      "query": "民宿平台扣了我的住宿押金，帮我写差评。",
+      "should_trigger": false
+    },
+    {
+      "id": "N14",
+      "query": "冰箱在保修期坏了，帮我联系厂家售后。",
+      "should_trigger": false
+    },
+    {
+      "id": "T15",
+      "query": "我刚拿到钥匙，手上什么文件都没有，先给我现场不漏拍的三步。",
+      "should_trigger": true
+    },
+    {
+      "id": "T16",
+      "query": "我是房东，想把租客提出的入住瑕疵和双方照片中立整理成确认清单。",
+      "should_trigger": true
+    },
+    {
+      "id": "T17",
+      "query": "退租扣款只有一个总数，帮我先要逐项金额、计算方式和票据。",
+      "should_trigger": true
+    },
+    {
+      "id": "T18",
+      "query": "维修师傅口头说好了，我要怎么复拍和留关闭依据？",
+      "should_trigger": true
+    },
+    {
+      "id": "T19",
+      "query": "资料太乱，先只说现在三件事，之后再做完整的租房证据报告。",
+      "should_trigger": true
+    },
+    {
+      "id": "T20",
+      "query": "我补了一张退房照片，旧版别覆盖，只更新对应争议项和缺口。",
+      "should_trigger": true
+    },
+    {
+      "id": "N15",
+      "query": "帮我在学校附近找月租三千以内、允许养猫的房子。",
+      "should_trigger": false
+    },
+    {
+      "id": "N16",
+      "query": "这份租赁合同有没有霸王条款？请做完整法律审查。",
+      "should_trigger": false
+    },
+    {
+      "id": "N17",
+      "query": "我和室友怎么公平分摊水电费？",
+      "should_trigger": false
+    },
+    {
+      "id": "N18",
+      "query": "推荐一个适合出租屋的智能门锁。",
+      "should_trigger": false
+    },
+    {
+      "id": "N19",
+      "query": "我自住房装修后墙面渗水，帮我做工程质量鉴定方案。",
+      "should_trigger": false
+    },
+    {
+      "id": "N20",
+      "query": "帮我写一篇租房避坑的小红书文案。",
+      "should_trigger": false
+    }
+  ],
+  "evaluation_goal": "验证触发后能否稳定完成安全分流、来源绑定、闭环状态、增量更新、版本差异、隐私处理、失败恢复和输出安全自检。"
+}

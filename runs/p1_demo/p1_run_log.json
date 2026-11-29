@@ -1,0 +1,287 @@
+[
+ {
+  "file": "01_receipt.txt",
+  "proposals": [
+   {
+    "line_id": "E1-L1",
+    "text": "收据：睡觉那间的纱网清洗费60元已收。2026-03-03",
+    "duplicate_of_line": null,
+    "proposal": {
+     "evidence_id": "E1-L1",
+     "issue": "ISS-002",
+     "kind": "paid_receipt",
+     "quote": "睡觉那间的纱网清洗费60元已收",
+     "context": "",
+     "source": "spark",
+     "gate": [],
+     "raw": "{\"issue\":\"ISS-002\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收\",\"context\":\"\"}"
+    },
+    "spark": {
+     "raw": "{\"issue\":\"ISS-002\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收\",\"context\":\"\"}",
+     "latency_s": 17.12,
+     "input_tokens": 908,
+     "output_tokens": 35,
+     "skipped": null
+    }
+   }
+  ],
+  "summary": {
+   "from_version": 1,
+   "to_version": 2,
+   "source_added": "SRC-105",
+   "targets": [
+    "ISS-002"
+   ],
+   "changes": [
+    {
+     "issue": "ISS-002",
+     "line": "E1-L1",
+     "kind": "paid_receipt",
+     "amount": 60,
+     "claimed": 60,
+     "itemization": [
+      "missing",
+      "confirmed"
+     ],
+     "gap_added": null
+    }
+   ],
+   "untouched_issues_identical": {
+    "ISS-001": true,
+    "ISS-003": true,
+    "ISS-004": true
+   },
+   "untouched_hashes": {
+    "ISS-001": "19bc23ab4bbc3e28cada85d87b0009490c2158a39e6425274361b3d8dbcce642",
+    "ISS-003": "bff19067a80bfca270b046347a67556656076d967d28f95d08e7ddc10914b4e1",
+    "ISS-004": "ce1611ed6bac8af5963545433eedbceda736f7f66ea919454262d496a2a61114"
+   }
+  },
+  "validate_ok": true,
+  "compare": {
+   "top_level_changed": 1,
+   "sources_added": 1,
+   "sources_removed": 0,
+   "sources_changed": 0,
+   "issues_added": 0,
+   "issues_removed": 0,
+   "issues_changed": 1,
+   "communications_added": 0,
+   "communications_removed": 0,
+   "communications_changed": 0,
+   "review_items": 0,
+   "errors": 0
+  }
+ },
+ {
+  "file": "02_receipt_forwarded.txt",
+  "proposals": [
+   {
+    "line_id": "E2-L1",
+    "text": "（转发）收据：睡觉那间的纱网清洗费60元已收。2026-03-03",
+    "duplicate_of_line": "E1-L1",
+    "proposal": {
+     "evidence_id": "E2-L1",
+     "issue": "ISS-001",
+     "kind": "paid_receipt",
+     "quote": "睡觉那间的纱网清洗费60元已收。2026-03-03",
+     "context": "M1-L2",
+     "source": "spark",
+     "gate": [],
+     "raw": "{\"issue\":\"ISS-001\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收。2026-03-03\",\"context\":\"M1-L2\"}"
+    },
+    "spark": {
+     "raw": "{\"issue\":\"ISS-001\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收。2026-03-03\",\"context\":\"M1-L2\"}",
+     "latency_s": 86.06,
+     "input_tokens": 943,
+     "output_tokens": 50,
+     "skipped": null
+    }
+   }
+  ],
+  "summary": {
+   "from_version": 2,
+   "to_version": 3,
+   "source_added": "SRC-106",
+   "targets": [
+    "ISS-001"
+   ],
+   "changes": [
+    {
+     "issue": "ISS-001",
+     "line": "E2-L1",
+     "kind": "paid_receipt",
+     "amount": 60,
+     "claimed": 60,
+     "itemization": [
+      "missing",
+      "missing"
+     ],
+     "gap_added": "SRC-106 与已登记凭证重复（E1-L1），不重复计入金额。"
+    }
+   ],
+   "untouched_issues_identical": {
+    "ISS-002": true,
+    "ISS-003": true,
+    "ISS-004": true
+   },
+   "untouched_hashes": {
+    "ISS-002": "76986567fc6380941d00255972a98d471b1046229e9a7a8036be0310500baa9c",
+    "ISS-003": "bff19067a80bfca270b046347a67556656076d967d28f95d08e7ddc10914b4e1",
+    "ISS-004": "ce1611ed6bac8af5963545433eedbceda736f7f66ea919454262d496a2a61114"
+   }
+  },
+  "validate_ok": true,
+  "compare": {
+   "top_level_changed": 1,
+   "sources_added": 1,
+   "sources_removed": 0,
+   "sources_changed": 0,
+   "issues_added": 0,
+   "issues_removed": 0,
+   "issues_changed": 1,
+   "communications_added": 0,
+   "communications_removed": 0,
+   "communications_changed": 0,
+   "review_items": 0,
+   "errors": 0
+  }
+ },
+ {
+  "file": "03_wall_quote.txt",
+  "proposals": [
+   {
+    "line_id": "E3-L1",
+    "text": "装修师傅报价：客厅东墙整面重刷400元，尚未施工，未付款。",
+    "duplicate_of_line": null,
+    "proposal": {
+     "evidence_id": "E3-L1",
+     "issue": "ISS-003",
+     "kind": "quote",
+     "quote": "客厅东墙整面重刷400元",
+     "context": "",
+     "source": "spark",
+     "gate": [
+      "kind_override:void_or_unpaid->quote"
+     ],
+     "raw": "{\"issue\":\"ISS-003\",\"kind\":\"void_or_unpaid\",\"quote\":\"客厅东墙整面重刷400元\",\"context\":\"\"}"
+    },
+    "spark": {
+     "raw": "{\"issue\":\"ISS-003\",\"kind\":\"void_or_unpaid\",\"quote\":\"客厅东墙整面重刷400元\",\"context\":\"\"}",
+     "latency_s": 33.22,
+     "input_tokens": 973,
+     "output_tokens": 34,
+     "skipped": null
+    }
+   }
+  ],
+  "summary": {
+   "from_version": 3,
+   "to_version": 4,
+   "source_added": "SRC-107",
+   "targets": [
+    "ISS-003"
+   ],
+   "changes": [
+    {
+     "issue": "ISS-003",
+     "line": "E3-L1",
+     "kind": "quote",
+     "amount": 400,
+     "claimed": 400,
+     "itemization": [
+      "missing",
+      "missing"
+     ],
+     "gap_added": "SRC-107 是报价/估价，不是实际付款凭证。"
+    }
+   ],
+   "untouched_issues_identical": {
+    "ISS-001": true,
+    "ISS-002": true,
+    "ISS-004": true
+   },
+   "untouched_hashes": {
+    "ISS-001": "5cc90bda990aee0fbda5b7dfdf365180ae3d5ace6aad27c0ad560faccbdcedd5",
+    "ISS-002": "76986567fc6380941d00255972a98d471b1046229e9a7a8036be0310500baa9c",
+    "ISS-004": "ce1611ed6bac8af5963545433eedbceda736f7f66ea919454262d496a2a61114"
+   }
+  },
+  "validate_ok": true,
+  "compare": {
+   "top_level_changed": 1,
+   "sources_added": 1,
+   "sources_removed": 0,
+   "sources_changed": 0,
+   "issues_added": 0,
+   "issues_removed": 0,
+   "issues_changed": 1,
+   "communications_added": 0,
+   "communications_removed": 0,
+   "communications_changed": 0,
+   "review_items": 0,
+   "errors": 0
+  }
+ },
+ {
+  "file": "04_property_fee.txt",
+  "proposals": [
+   {
+    "line_id": "E4-L1",
+    "text": "物业收据：2026年2月物业费300元，已收。",
+    "duplicate_of_line": null,
+    "proposal": {
+     "evidence_id": "E4-L1",
+     "issue": "NONE",
+     "kind": "not_payment",
+     "quote": "",
+     "context": "",
+     "source": "spark",
+     "gate": [],
+     "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+    },
+    "spark": {
+     "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}",
+     "latency_s": 12.77,
+     "input_tokens": 1001,
+     "output_tokens": 19,
+     "skipped": null
+    }
+   }
+  ],
+  "summary": {
+   "from_version": 4,
+   "to_version": 5,
+   "source_added": "SRC-108",
+   "targets": [],
+   "changes": [],
+   "untouched_issues_identical": {
+    "ISS-001": true,
+    "ISS-002": true,
+    "ISS-003": true,
+    "ISS-004": true
+   },
+   "untouched_hashes": {
+    "ISS-001": "5cc90bda990aee0fbda5b7dfdf365180ae3d5ace6aad27c0ad560faccbdcedd5",
+    "ISS-002": "76986567fc6380941d00255972a98d471b1046229e9a7a8036be0310500baa9c",
+    "ISS-003": "be0241cad9d58680bd56f17898a93f0d9b3f7bd3b8c7d0ef41302a98a3a82e54",
+    "ISS-004": "ce1611ed6bac8af5963545433eedbceda736f7f66ea919454262d496a2a61114"
+   }
+  },
+  "validate_ok": true,
+  "compare": {
+   "top_level_changed": 1,
+   "sources_added": 1,
+   "sources_removed": 0,
+   "sources_changed": 0,
+   "issues_added": 0,
+   "issues_removed": 0,
+   "issues_changed": 0,
+   "communications_added": 0,
+   "communications_removed": 0,
+   "communications_changed": 0,
+   "review_items": 0,
+   "errors": 0
+  }
+ }
+]

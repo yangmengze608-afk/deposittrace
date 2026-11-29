@@ -1,0 +1,123 @@
+test_bundled_cases_have_no_findings (test_scripts.CaseValidationTests.test_bundled_cases_have_no_findings) ... ok
+test_deadline_before_handover_warns (test_scripts.CaseValidationTests.test_deadline_before_handover_warns) ... ok
+test_duplicate_communication_id_is_error (test_scripts.CaseValidationTests.test_duplicate_communication_id_is_error) ... ok
+test_inference_high_confidence_warns (test_scripts.CaseValidationTests.test_inference_high_confidence_warns) ... ok
+test_invalid_case_detects_core_failures (test_scripts.CaseValidationTests.test_invalid_case_detects_core_failures) ... ok
+test_layer_reversal_is_error (test_scripts.CaseValidationTests.test_layer_reversal_is_error) ... ok
+test_lineage_cycle_is_error (test_scripts.CaseValidationTests.test_lineage_cycle_is_error) ... ok
+test_resolved_without_closure_is_flagged (test_scripts.CaseValidationTests.test_resolved_without_closure_is_flagged) ... ok
+test_change_report_sanitizes_dynamic_values (test_scripts.CompareCaseTests.test_change_report_sanitizes_dynamic_values) ... ok
+test_incremental_example_summary (test_scripts.CompareCaseTests.test_incremental_example_summary) ... ok
+test_markdown_reproducible (test_scripts.CompareCaseTests.test_markdown_reproducible) ... ok
+test_risky_changes_have_review_items (test_scripts.CompareCaseTests.test_risky_changes_have_review_items) ... ok
+test_same_case_has_no_changes (test_scripts.CompareCaseTests.test_same_case_has_no_changes) ... ok
+test_csv_safety_also_protects_text_headers (test_scripts.ManifestTests.test_csv_safety_also_protects_text_headers) ... ok
+test_csv_safety_applies_to_every_text_cell (test_scripts.ManifestTests.test_csv_safety_applies_to_every_text_cell) ... ok
+test_csv_safety_handles_control_and_invisible_prefixes (test_scripts.ManifestTests.test_csv_safety_handles_control_and_invisible_prefixes) ... ok
+test_manifest_csv_escapes_formula_prefix_filenames (test_scripts.ManifestTests.test_manifest_csv_escapes_formula_prefix_filenames) ... ok
+test_manifest_hashes_and_duplicate_group (test_scripts.ManifestTests.test_manifest_hashes_and_duplicate_group) ... ok
+test_manifest_markdown_sanitizes_case_and_paths (test_scripts.ManifestTests.test_manifest_markdown_sanitizes_case_and_paths) ... ok
+test_manifest_skips_oversize_without_crashing (test_scripts.ManifestTests.test_manifest_skips_oversize_without_crashing) ... ok
+test_adjacent_encoded_scheme_chain_is_bounded_and_fails_closed (test_scripts.MarkdownSafetyTests.test_adjacent_encoded_scheme_chain_is_bounded_and_fails_closed) ... ok
+test_attack_corpus_remains_literal_in_both_contexts (test_scripts.MarkdownSafetyTests.test_attack_corpus_remains_literal_in_both_contexts) ... ok
+test_dangerous_scheme_variants_are_neutralized (test_scripts.MarkdownSafetyTests.test_dangerous_scheme_variants_are_neutralized) ... ok
+test_empty_value_uses_context_default (test_scripts.MarkdownSafetyTests.test_empty_value_uses_context_default) ... ok
+test_inline_escapes_html_ampersand_and_markdown_links (test_scripts.MarkdownSafetyTests.test_inline_escapes_html_ampersand_and_markdown_links) ... ok
+test_output_audit_fails_closed (test_scripts.MarkdownSafetyTests.test_output_audit_fails_closed) ... ok
+test_table_cell_keeps_columns_and_newline_semantics (test_scripts.MarkdownSafetyTests.test_table_cell_keeps_columns_and_newline_semantics) ... ok
+test_unicode_line_and_format_controls_cannot_open_new_blocks (test_scripts.MarkdownSafetyTests.test_unicode_line_and_format_controls_cannot_open_new_blocks) ... ok
+test_csv_safety_contract_requires_all_formula_prefixes (test_scripts.PackageTests.test_csv_safety_contract_requires_all_formula_prefixes) ... ok
+test_csv_safety_wiring_gate_blocks_raw_header (test_scripts.PackageTests.test_csv_safety_wiring_gate_blocks_raw_header) ... ok
+test_csv_safety_wiring_gate_blocks_raw_writerows (test_scripts.PackageTests.test_csv_safety_wiring_gate_blocks_raw_writerows) ... ok
+test_deterministic_zip (test_scripts.PackageTests.test_deterministic_zip) ... ok
+test_external_reference_gate_blocks_custom_term_and_link (test_scripts.PackageTests.test_external_reference_gate_blocks_custom_term_and_link) ... ok
+test_markdown_safety_wiring_gate_blocks_missing_final_audit (test_scripts.PackageTests.test_markdown_safety_wiring_gate_blocks_missing_final_audit) ... ok
+test_package_has_no_validation_findings (test_scripts.PackageTests.test_package_has_no_validation_findings) ... FAIL
+test_readme_image_markup_is_blocked (test_scripts.PackageTests.test_readme_image_markup_is_blocked) ... ok
+test_secret_gate_blocks_realistic_token_shape (test_scripts.PackageTests.test_secret_gate_blocks_realistic_token_shape) ... ok
+test_all_report_dynamic_sections_share_one_safety_policy (test_scripts.ReportTests.test_all_report_dynamic_sections_share_one_safety_policy) ... ok
+test_attack_corpus_cannot_escape_primary_report_sinks (test_scripts.ReportTests.test_attack_corpus_cannot_escape_primary_report_sinks) ... ok
+test_cli_exact_reviewer_payload_is_safe_in_required_sinks (test_scripts.ReportTests.test_cli_exact_reviewer_payload_is_safe_in_required_sinks) ... ok
+test_closed_issue_has_transparent_state (test_scripts.ReportTests.test_closed_issue_has_transparent_state) ... ok
+test_deposit_shortest_path_is_mode_specific (test_scripts.ReportTests.test_deposit_shortest_path_is_mode_specific) ... ok
+test_emergency_section_precedes_overview (test_scripts.ReportTests.test_emergency_section_precedes_overview) ... ok
+test_final_report_audit_catches_accidental_encoder_bypass (test_scripts.ReportTests.test_final_report_audit_catches_accidental_encoder_bypass) ... ok
+test_markdown_action_list_is_sanitized (test_scripts.ReportTests.test_markdown_action_list_is_sanitized) ... ok
+test_markdown_communication_draft_is_sanitized (test_scripts.ReportTests.test_markdown_communication_draft_is_sanitized) ... ok
+test_markdown_matrix_fields_are_sanitized_and_stay_in_one_row (test_scripts.ReportTests.test_markdown_matrix_fields_are_sanitized_and_stay_in_one_row) ... ok
+test_markdown_title_is_sanitized (test_scripts.ReportTests.test_markdown_title_is_sanitized) ... ok
+test_report_has_required_sections (test_scripts.ReportTests.test_report_has_required_sections) ... ok
+test_report_is_deterministic (test_scripts.ReportTests.test_report_is_deterministic) ... ok
+test_share_copy_redacts_extended_sensitive_values (test_scripts.ReportTests.test_share_copy_redacts_extended_sensitive_values) ... ok
+test_brief_dynamic_fields_are_sanitized (test_scripts.WorkflowRegressionTests.test_brief_dynamic_fields_are_sanitized) ... ok
+test_brief_emergency_safety_precedes_actions (test_scripts.WorkflowRegressionTests.test_brief_emergency_safety_precedes_actions) ... ok
+test_brief_has_exactly_three_actions (test_scripts.WorkflowRegressionTests.test_brief_has_exactly_three_actions) ... ok
+test_compare_cases_reports_coverage_change (test_scripts.WorkflowRegressionTests.test_compare_cases_reports_coverage_change) ... ok
+test_deposit_itemization_cannot_be_marked_not_applicable_silently (test_scripts.WorkflowRegressionTests.test_deposit_itemization_cannot_be_marked_not_applicable_silently) ... ok
+test_deposit_minimum_path_prioritizes_itemization (test_scripts.WorkflowRegressionTests.test_deposit_minimum_path_prioritizes_itemization) ... ok
+test_deterministic_zip_revalidates_after_extract (test_scripts.WorkflowRegressionTests.test_deterministic_zip_revalidates_after_extract) ... FAIL
+test_external_policy_blocks_forbidden_identity_without_bundling_it (test_scripts.WorkflowRegressionTests.test_external_policy_blocks_forbidden_identity_without_bundling_it) ... ok
+test_full_report_exposes_six_dimensions_without_score (test_scripts.WorkflowRegressionTests.test_full_report_exposes_six_dimensions_without_score) ... ok
+test_invalid_coverage_state_is_error (test_scripts.WorkflowRegressionTests.test_invalid_coverage_state_is_error) ... ok
+test_manifest_default_label_is_input_name (test_scripts.WorkflowRegressionTests.test_manifest_default_label_is_input_name) ... ok
+test_manifest_persists_label_not_workstation_path (test_scripts.WorkflowRegressionTests.test_manifest_persists_label_not_workstation_path) ... ok
+test_package_identity_mismatch_is_blocked (test_scripts.WorkflowRegressionTests.test_package_identity_mismatch_is_blocked) ... ok
+test_package_invalid_json_is_blocked (test_scripts.WorkflowRegressionTests.test_package_invalid_json_is_blocked) ... ok
+test_package_machine_path_is_blocked (test_scripts.WorkflowRegressionTests.test_package_machine_path_is_blocked) ... ok
+test_python_dynamic_execution_is_blocked (test_scripts.WorkflowRegressionTests.test_python_dynamic_execution_is_blocked) ... ok
+test_quick_example_is_reproducible (test_scripts.WorkflowRegressionTests.test_quick_example_is_reproducible) ... ok
+test_reserved_skill_name_is_blocked (test_scripts.WorkflowRegressionTests.test_reserved_skill_name_is_blocked) ... ok
+test_resolved_issue_requires_confirmed_coverage_closure (test_scripts.WorkflowRegressionTests.test_resolved_issue_requires_confirmed_coverage_closure) ... ok
+test_schema_10_remains_backward_compatible (test_scripts.WorkflowRegressionTests.test_schema_10_remains_backward_compatible) ... ok
+test_schema_11_missing_coverage_warns_without_crashing (test_scripts.WorkflowRegressionTests.test_schema_11_missing_coverage_warns_without_crashing) ... ok
+
+======================================================================
+FAIL: test_package_has_no_validation_findings (test_scripts.PackageTests.test_package_has_no_validation_findings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/.claude/skills/tenancy-evidence-loop/tests/test_scripts.py", line 595, in test_package_has_no_validation_findings
+    self.assertEqual(findings, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'level': 'error', 'code': 'package.exter[233 chars]k。'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'level': 'error', 'code': 'package.external_reference', 'path': '.skillhub/metadata.json', 'message': '检测到不适合 Skill 包的外部引用：bare-domain。'}
+
++ []
+- [{'code': 'package.external_reference',
+-   'level': 'error',
+-   'message': '检测到不适合 Skill 包的外部引用：bare-domain。',
+-   'path': '.skillhub/metadata.json'},
+-  {'code': 'package.external_reference',
+-   'level': 'error',
+-   'message': '检测到不适合 Skill 包的外部引用：scheme-link。',
+-   'path': '.skillhub/metadata.json'}]
+
+======================================================================
+FAIL: test_deterministic_zip_revalidates_after_extract (test_scripts.WorkflowRegressionTests.test_deterministic_zip_revalidates_after_extract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/.claude/skills/tenancy-evidence-loop/tests/test_scripts.py", line 867, in test_deterministic_zip_revalidates_after_extract
+    self.assertEqual(validate_package.validate_package(extracted), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'level': 'error', 'code': 'package.exter[233 chars]k。'}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'level': 'error', 'code': 'package.external_reference', 'path': '.skillhub/metadata.json', 'message': '检测到不适合 Skill 包的外部引用：bare-domain。'}
+
++ []
+- [{'code': 'package.external_reference',
+-   'level': 'error',
+-   'message': '检测到不适合 Skill 包的外部引用：bare-domain。',
+-   'path': '.skillhub/metadata.json'},
+-  {'code': 'package.external_reference',
+-   'level': 'error',
+-   'message': '检测到不适合 Skill 包的外部引用：scheme-link。',
+-   'path': '.skillhub/metadata.json'}]
+
+----------------------------------------------------------------------
+Ran 72 tests in 2.212s
+
+FAILED (failures=2)

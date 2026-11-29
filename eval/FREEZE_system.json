@@ -1,0 +1,11 @@
+{
+ "frozen_at": "2026-11-28T23:48:50.387885+08:00",
+ "note": "System configuration, prompts, rule baseline and scorer frozen on DEV before the single held-out run.",
+ "sha256": {
+  "deposittrace/linking.py": "6fe9b9736e4e861eb4185cf4c75eb360b3959205f0bf59ddb52d96a250646d40",
+  "deposittrace/spark_local.py": "dc2665d497be7626a8837e8582832a237ddf0b59a429a309014cc98976e3cb78",
+  "eval/run_linking_eval.py": "016e5b83fde575532db0618099835755038e0bb3cdc4d72e89fb701349f01227",
+  "eval/score_linking.py": "6942a3c0b792a310f69abc707c12e6d820a299048e061caaa517b4d551b9ea59",
+  "eval/DEV_NOTES.md": "2e09b77a6bc8b9df585644b23aae0a708d68ccf2158c22f0308a3c91696f1892"
+ }
+}

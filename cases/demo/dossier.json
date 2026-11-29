@@ -1,0 +1,73 @@
+{
+ "case_id": "demo-deposittrace",
+ "title": "押金证据链演示案例（全部为合成材料）",
+ "materials": [
+  {
+   "doc_id": "M1",
+   "file": "materials/checkin.txt",
+   "kind": "document",
+   "label": "入住交接单（2025-03-01，双方签字）"
+  },
+  {
+   "doc_id": "M2",
+   "file": "materials/checkout.txt",
+   "kind": "inspection",
+   "label": "退租检查记录（2026-02-28，房东填写）"
+  },
+  {
+   "doc_id": "M3",
+   "file": "materials/deduction.txt",
+   "kind": "document",
+   "label": "押金扣款明细（房东）"
+  },
+  {
+   "doc_id": "M4",
+   "file": "materials/chat.txt",
+   "kind": "message",
+   "label": "微信聊天（2026-03-01）"
+  }
+ ],
+ "issues": [
+  {
+   "id": "ISS-001",
+   "area": "东屋纱窗清洗",
+   "amount": 60,
+   "compare": {
+    "claim": "M3-L2",
+    "baseline": "M1-L3",
+    "checkout": "M2-L2"
+   }
+  },
+  {
+   "id": "ISS-002",
+   "area": "西屋纱窗清洗",
+   "amount": 60,
+   "compare": {
+    "claim": "M3-L3",
+    "baseline": "M1-L3",
+    "checkout": "M2-L2"
+   }
+  },
+  {
+   "id": "ISS-003",
+   "area": "客厅东墙修补重刷",
+   "amount": 400,
+   "compare": {
+    "claim": "M3-L4",
+    "baseline": "M1-L4",
+    "checkout": "M2-L3"
+   }
+  },
+  {
+   "id": "ISS-004",
+   "area": "厨房油烟机清洗",
+   "amount": 150,
+   "compare": {
+    "claim": "M3-L5",
+    "baseline": "M1-L5",
+    "checkout": "M2-L4"
+   }
+  }
+ ],
+ "deposit": 3000
+}

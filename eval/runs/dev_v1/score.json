@@ -1,0 +1,609 @@
+{
+ "skill_only": {
+  "link_correct": [
+   2,
+   13
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   0,
+   11
+  ],
+  "kind_correct": [
+   0,
+   13
+  ],
+  "both_correct": [
+   0,
+   13
+  ],
+  "context_correct": null,
+  "median_latency_s": null,
+  "by_category_both_correct": {
+   "alias": [
+    0,
+    4
+   ],
+   "negation": [
+    0,
+    2
+   ],
+   "coref": [
+    0,
+    2
+   ],
+   "ambiguous": [
+    0,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    0,
+    2
+   ],
+   "duplicate": [
+    0,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "dev01",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev02",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev03",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev04",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev05",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev06",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev07",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev08",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev09",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev09",
+    "line": "E2-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev10",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-2",
+     "quote"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   }
+  ]
+ },
+ "rule": {
+  "link_correct": [
+   8,
+   13
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   6,
+   11
+  ],
+  "kind_correct": [
+   13,
+   13
+  ],
+  "both_correct": [
+   8,
+   13
+  ],
+  "context_correct": null,
+  "median_latency_s": null,
+  "by_category_both_correct": {
+   "alias": [
+    0,
+    4
+   ],
+   "negation": [
+    2,
+    2
+   ],
+   "coref": [
+    1,
+    2
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    1,
+    1
+   ],
+   "explicit": [
+    2,
+    2
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "dev01",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev03",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev07",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev10",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "dev10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-2",
+     "quote"
+    ],
+    "pred": [
+     "NONE",
+     "quote"
+    ],
+    "gate": [],
+    "raw": ""
+   }
+  ]
+ },
+ "spark_plain": {
+  "link_correct": [
+   13,
+   13
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   11,
+   11
+  ],
+  "kind_correct": [
+   12,
+   13
+  ],
+  "both_correct": [
+   12,
+   13
+  ],
+  "context_correct": [
+   3,
+   5
+  ],
+  "median_latency_s": 5.92,
+  "by_category_both_correct": {
+   "alias": [
+    4,
+    4
+   ],
+   "negation": [
+    2,
+    2
+   ],
+   "coref": [
+    2,
+    2
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    2,
+    2
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "dev06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+   }
+  ]
+ },
+ "spark_guided": {
+  "link_correct": [
+   13,
+   13
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   11,
+   11
+  ],
+  "kind_correct": [
+   11,
+   13
+  ],
+  "both_correct": [
+   11,
+   13
+  ],
+  "context_correct": [
+   3,
+   5
+  ],
+  "median_latency_s": 7.12,
+  "by_category_both_correct": {
+   "alias": [
+    4,
+    4
+   ],
+   "negation": [
+    1,
+    2
+   ],
+   "coref": [
+    2,
+    2
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    2,
+    2
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "dev04",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"餐区桌布估价单，50元，尚未付费\",\"context\":\"\"}"
+   },
+   {
+    "case": "dev06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+   }
+  ]
+ },
+ "system": {
+  "link_correct": [
+   13,
+   13
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   11,
+   11
+  ],
+  "kind_correct": [
+   12,
+   13
+  ],
+  "both_correct": [
+   12,
+   13
+  ],
+  "context_correct": [
+   3,
+   5
+  ],
+  "median_latency_s": 6.52,
+  "by_category_both_correct": {
+   "alias": [
+    4,
+    4
+   ],
+   "negation": [
+    2,
+    2
+   ],
+   "coref": [
+    2,
+    2
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    2,
+    2
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "dev06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+   }
+  ],
+  "duplicates_flagged": [
+   1,
+   1
+  ],
+  "false_duplicate_flags": 0
+ }
+}

@@ -1,0 +1,17 @@
+# local environment, weights and machine-specific settings
+.venv/
+models/
+local.env
+tools/
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+# working copies, scratch runs and private take logs (may contain local paths)
+runs/workbench_case/
+runs/_test_tmp/
+runs/old_takes/
+runs/record_take*.log
+release/
+archive/
+demo/video/

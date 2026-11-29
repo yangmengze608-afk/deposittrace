@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.1",
+  "case_id": "demo-move-in-damp-wall",
+  "collected_at": "2026-07-14T16:05:00+08:00",
+  "input_root": "originals",
+  "input_root_label": "originals",
+  "input_scope": "directory",
+  "algorithm": "SHA-256",
+  "statement": "Hash equality indicates identical bytes; it does not establish truth, authorship, responsibility, or legal admissibility.",
+  "summary": {
+    "files_hashed": 5,
+    "bytes_hashed": 1220,
+    "duplicate_groups": 0,
+    "skipped_or_error": 0
+  },
+  "files": [
+    {
+      "relative_path": "chat-notice.txt",
+      "size_bytes": 192,
+      "modified_utc": "1980-01-01T00:00:00Z",
+      "sha256": "cd56d1f1a12a8ff2f39c48c438508764f504b710ad3d7e6e0f007f824c65418a",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "checkin-inventory.txt",
+      "size_bytes": 181,
+      "modified_utc": "1980-01-01T00:00:00Z",
+      "sha256": "55ae191cb6dd87422589228349cb814325e0f32a35950fa7d3f5f340baa7799f",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "lease-extract.txt",
+      "size_bytes": 240,
+      "modified_utc": "1980-01-01T00:00:00Z",
+      "sha256": "101f80a29c06fd6342afa96a214ccd501b138352386bdb6814bca79a65b8c210",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "photo-bedroom-north-wall-notes.txt",
+      "size_bytes": 267,
+      "modified_utc": "1980-01-01T00:00:00Z",
+      "sha256": "78c6ca6021dcaca883e24707baf9513af4858ea5f9c704a449917b645e33a327",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "repair-completion-note.txt",
+      "size_bytes": 340,
+      "modified_utc": "1980-01-01T00:00:00Z",
+      "sha256": "5c85aea59983005516cedf778fc6ee38fdfe116d7e7a27caae89736a45787399",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    }
+  ],
+  "skipped": []
+}

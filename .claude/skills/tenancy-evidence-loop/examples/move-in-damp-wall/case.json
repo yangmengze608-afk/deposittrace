@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.1",
+  "case_id": "demo-move-in-damp-wall",
+  "mode": "move-in",
+  "goal": "在入住反馈期限内形成可核对的瑕疵补充清单，并请求对方书面确认检查安排。",
+  "jurisdiction": {
+    "country_or_region": "中国",
+    "city": "某市",
+    "rules_verified_on": null,
+    "official_sources": []
+  },
+  "property": {
+    "label": "示例 A 房屋",
+    "share_copy_label": "示例 A 房屋",
+    "exact_address": null,
+    "exact_address_in_share_copy": false
+  },
+  "timeline": {
+    "tenancy_start": "2026-07-12",
+    "inspection_date": "2026-07-12T10:30:00+08:00",
+    "handover_date": null,
+    "response_deadline": "2026-07-15"
+  },
+  "sources": [
+    {
+      "id": "SRC-001",
+      "kind": "document",
+      "path": "input/lease-extract.txt",
+      "layer": "original",
+      "provenance": "synthetic lease extract for demonstration",
+      "captured_or_received_at": "2026-07-12T09:00:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "示例条款，不作为当地法律依据"
+    },
+    {
+      "id": "SRC-002",
+      "kind": "document",
+      "path": "input/checkin-inventory.txt",
+      "layer": "original",
+      "provenance": "synthetic check-in inventory",
+      "captured_or_received_at": "2026-07-12T09:10:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "清单尚未补充签字"
+    },
+    {
+      "id": "SRC-003",
+      "kind": "photo",
+      "path": "input/photo-bedroom-north-wall-notes.txt",
+      "layer": "original",
+      "provenance": "synthetic photo observation notes standing in for an uploaded image",
+      "captured_or_received_at": "2026-07-12T10:30:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "仅记录可见现象；未诊断原因"
+    },
+    {
+      "id": "SRC-004",
+      "kind": "message",
+      "path": "input/chat-notice.txt",
+      "layer": "original",
+      "provenance": "synthetic chat export",
+      "captured_or_received_at": "2026-07-12T11:10:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "已通知对方但未获得处理时间"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-001",
+      "area": "次卧北墙窗框右下",
+      "category": "water-moisture",
+      "observation": "入住当天可见约 30 cm 范围深色斑点、涂层起泡和窗台水痕；原因、持续时间及材料状态尚未核验。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "urgency": "urgent",
+      "confidence": "medium",
+      "status": "notified",
+      "requested_resolution": "请书面确认已收到补充项，并告知检查人员、预计时间和检查后处理方案。",
+      "evidence_gaps": [
+        "缺少同墙面全景与尺度照片",
+        "缺少专业检查结果",
+        "入住清单补充项尚未由双方确认"
+      ],
+      "next_actions": [
+        "在安全前提下补拍房间全景、窗框位置关系和带尺度细节",
+        "保存对方书面回复和检查预约信息",
+        "检查后以同角度复拍并更新问题状态"
+      ],
+      "contract_refs": [
+        "SRC-001 第 8 条"
+      ],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "partial",
+        "time_anchor": "confirmed",
+        "notice": "confirmed",
+        "itemization": "not-applicable",
+        "closure": "missing"
+      }
+    },
+    {
+      "id": "ISS-002",
+      "area": "交接清单",
+      "category": "inventory-meter-key",
+      "observation": "现有入住清单把次卧墙面记为完好，尚未加入本次可见状态。",
+      "fact_type": "document-clause",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "urgency": "routine",
+      "confidence": "high",
+      "status": "open",
+      "requested_resolution": "请把 ISS-001 的中性描述和附件编号加入入住清单并由双方确认。",
+      "evidence_gaps": [
+        "缺少双方确认的补充清单版本"
+      ],
+      "next_actions": [
+        "生成一页补充清单并请求对方逐项确认"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "partial",
+        "time_anchor": "confirmed",
+        "notice": "partial",
+        "itemization": "not-applicable",
+        "closure": "missing"
+      }
+    }
+  ],
+  "communications": [
+    {
+      "id": "COM-001",
+      "date": "2026-07-12T11:10:00+08:00",
+      "channel": "chat",
+      "direction": "outbound",
+      "summary": "承租人发送墙面状态通知并请求安排检查；管理方仅确认收到。",
+      "source_ref": "SRC-004"
+    }
+  ],
+  "assumptions": [
+    "示例照片观察记录用于演示，真实使用时必须回看原图。",
+    "回复期限来自示例租约摘录，尚未按当地现行规则核验。"
+  ],
+  "privacy": {
+    "share_copy_redactions": [
+      "exact_address",
+      "phone",
+      "email",
+      "id_number",
+      "access_code",
+      "unrelated_third_party"
+    ],
+    "consent_to_send": false
+  },
+  "workflow_track": "case-loop"
+}

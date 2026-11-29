@@ -1,0 +1,791 @@
+{
+ "skill_only": {
+  "link_correct": [
+   2,
+   15
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   0,
+   13
+  ],
+  "kind_correct": [
+   2,
+   15
+  ],
+  "both_correct": [
+   0,
+   15
+  ],
+  "context_correct": null,
+  "median_latency_s": null,
+  "by_category_both_correct": {
+   "alias": [
+    0,
+    3
+   ],
+   "negation": [
+    0,
+    3
+   ],
+   "coref": [
+    0,
+    3
+   ],
+   "ambiguous": [
+    0,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    0,
+    3
+   ],
+   "duplicate": [
+    0,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "ho01",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho02",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho03",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho04",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho05",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho06",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho07",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho08",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho09",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho09",
+    "line": "E2-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho11",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho12",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   }
+  ]
+ },
+ "rule": {
+  "link_correct": [
+   8,
+   15
+  ],
+  "wrong_link": 0,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   6,
+   13
+  ],
+  "kind_correct": [
+   13,
+   15
+  ],
+  "both_correct": [
+   7,
+   15
+  ],
+  "context_correct": null,
+  "median_latency_s": null,
+  "by_category_both_correct": {
+   "alias": [
+    0,
+    3
+   ],
+   "negation": [
+    1,
+    3
+   ],
+   "coref": [
+    0,
+    3
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    1,
+    1
+   ],
+   "explicit": [
+    3,
+    3
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "ho01",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho02",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho03",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho07",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho08",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-2",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "NONE",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho12",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": ""
+   }
+  ]
+ },
+ "spark_plain": {
+  "link_correct": [
+   13,
+   15
+  ],
+  "wrong_link": 2,
+  "unassigned_detect": [
+   1,
+   2
+  ],
+  "coverage": [
+   12,
+   13
+  ],
+  "kind_correct": [
+   12,
+   15
+  ],
+  "both_correct": [
+   11,
+   15
+  ],
+  "context_correct": [
+   3,
+   5
+  ],
+  "median_latency_s": 7.03,
+  "by_category_both_correct": {
+   "alias": [
+    3,
+    3
+   ],
+   "negation": [
+    2,
+    3
+   ],
+   "coref": [
+    2,
+    3
+   ],
+   "ambiguous": [
+    0,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    3,
+    3
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "ho02",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"热水器维修报价260元\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho05",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "ISS-1",
+     "paid_receipt"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"水龙头一个110元，已付\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "ISS-2",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"void_or_unpaid\",\"quote\":\"另一边的纱门师傅说不用换，没有收费\",\"context\":\"\"}"
+   }
+  ]
+ },
+ "spark_guided": {
+  "link_correct": [
+   14,
+   15
+  ],
+  "wrong_link": 1,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   12,
+   13
+  ],
+  "kind_correct": [
+   11,
+   15
+  ],
+  "both_correct": [
+   11,
+   15
+  ],
+  "context_correct": [
+   3,
+   5
+  ],
+  "median_latency_s": 7.98,
+  "by_category_both_correct": {
+   "alias": [
+    3,
+    3
+   ],
+   "negation": [
+    1,
+    3
+   ],
+   "coref": [
+    2,
+    3
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    3,
+    3
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "ho02",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"热水器维修报价260元\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "ISS-2",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"void_or_unpaid\",\"quote\":\"另一边的纱门师傅说不用换，没有收费。\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho12",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"鞋柜钱他先垫了，回头把收据发过来\",\"context\":\"\"}"
+   }
+  ]
+ },
+ "system": {
+  "link_correct": [
+   14,
+   15
+  ],
+  "wrong_link": 1,
+  "unassigned_detect": [
+   2,
+   2
+  ],
+  "coverage": [
+   12,
+   13
+  ],
+  "kind_correct": [
+   11,
+   15
+  ],
+  "both_correct": [
+   11,
+   15
+  ],
+  "context_correct": [
+   3,
+   5
+  ],
+  "median_latency_s": 7.63,
+  "by_category_both_correct": {
+   "alias": [
+    3,
+    3
+   ],
+   "negation": [
+    1,
+    3
+   ],
+   "coref": [
+    2,
+    3
+   ],
+   "ambiguous": [
+    1,
+    1
+   ],
+   "unrelated": [
+    0,
+    1
+   ],
+   "explicit": [
+    3,
+    3
+   ],
+   "duplicate": [
+    1,
+    1
+   ]
+  },
+  "errors": [
+   {
+    "case": "ho02",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "quote"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": ""
+   },
+   {
+    "case": "ho06",
+    "line": "E1-L1",
+    "gold": [
+     "NONE",
+     "paid_receipt"
+    ],
+    "pred": [
+     "NONE",
+     "not_payment"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho10",
+    "line": "E1-L2",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "ISS-2",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"void_or_unpaid\",\"quote\":\"另一边的纱门师傅说不用换，没有收费。\",\"context\":\"\"}"
+   },
+   {
+    "case": "ho12",
+    "line": "E1-L1",
+    "gold": [
+     "ISS-1",
+     "not_payment"
+    ],
+    "pred": [
+     "ISS-1",
+     "void_or_unpaid"
+    ],
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"鞋柜钱他先垫了，回头把收据发过来\",\"context\":\"\"}"
+   }
+  ],
+  "duplicates_flagged": [
+   1,
+   1
+  ],
+  "false_duplicate_flags": 0
+ }
+}

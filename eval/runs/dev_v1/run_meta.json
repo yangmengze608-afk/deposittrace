@@ -1,0 +1,17 @@
+{
+ "split": "dev",
+ "finished": "2026-11-28T23:48:25.019770+08:00",
+ "set_sha256": "e0139c81c478ae30c07b279f4802e2a637131f97eb950c8ada93aa17d8f54e03",
+ "system_config": {
+  "literal_rule_shortcut": true,
+  "spark": "guided",
+  "rule_kind_override_on_negation": true
+ },
+ "platform": "macOS-26.5.2-arm64-arm-64bit",
+ "model_revision": "d1b5f26071101c27fcd07728e7a7770e428281f4",
+ "spark_load_seconds": 14.4,
+ "versions": {
+  "torch": "2.14.1",
+  "transformers": "4.57.1"
+ }
+}

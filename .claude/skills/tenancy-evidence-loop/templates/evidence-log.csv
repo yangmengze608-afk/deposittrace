@@ -1,0 +1,2 @@
+source_id,filename_or_record,kind,layer,source,received_or_captured_at,sha256,derived_from,related_issue_ids,privacy_level,notes
+SRC-001,example-original.jpg,photo,original,user-captured,2026-07-12T10:30:00+08:00,,,"ISS-001",private,"保留原件；哈希待计算"

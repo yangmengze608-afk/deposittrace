@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.1",
+  "case_id": "demo-emergency-gas-smell",
+  "mode": "repair",
+  "goal": "先完成安全分流，再在安全位置记录燃气异味事件和已联系对象。",
+  "jurisdiction": {
+    "country_or_region": "待确认",
+    "city": "待确认",
+    "rules_verified_on": null,
+    "official_sources": []
+  },
+  "property": {
+    "label": "示例 C 房屋",
+    "share_copy_label": "示例 C 房屋",
+    "exact_address": null,
+    "exact_address_in_share_copy": false
+  },
+  "timeline": {
+    "tenancy_start": null,
+    "inspection_date": "2026-07-20T21:10:00+08:00",
+    "handover_date": null,
+    "response_deadline": null
+  },
+  "sources": [
+    {
+      "id": "SRC-201",
+      "kind": "note",
+      "path": "user-report-no-file",
+      "layer": "original",
+      "provenance": "user-reported in conversation",
+      "captured_or_received_at": "2026-07-20T21:10:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "没有要求用户靠近设备拍摄"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-201",
+      "area": "厨房附近",
+      "category": "gas-combustion",
+      "observation": "用户陈述厨房附近出现明显燃气样异味；尚未由现场专业人员核验来源。",
+      "fact_type": "user-reported",
+      "source_refs": [
+        "SRC-201"
+      ],
+      "urgency": "emergency",
+      "confidence": "unknown",
+      "status": "open",
+      "requested_resolution": "在确保安全后，由当地紧急服务、燃气单位、物业或合格专业人员检查并书面记录结果。",
+      "evidence_gaps": [
+        "尚未确认人员是否已离开危险区域",
+        "尚未记录已联系的当地服务"
+      ],
+      "next_actions": [
+        "立即离开可能有异味的区域并避免开关电器、点火或返回测试",
+        "在安全位置联系当地紧急服务、燃气单位或物业",
+        "仅在安全后记录发现时间、已联系对象和专业检查结果"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "partial",
+        "baseline": "not-applicable",
+        "time_anchor": "confirmed",
+        "notice": "missing",
+        "itemization": "not-applicable",
+        "closure": "missing"
+      }
+    }
+  ],
+  "communications": [],
+  "assumptions": [
+    "仅凭文字无法判断气体种类或危险程度，因此按高风险信号分流。"
+  ],
+  "privacy": {
+    "share_copy_redactions": [
+      "exact_address",
+      "phone",
+      "email",
+      "id_number",
+      "access_code",
+      "unrelated_third_party"
+    ],
+    "consent_to_send": false
+  },
+  "workflow_track": "quick-aid"
+}

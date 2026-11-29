@@ -1,0 +1,8 @@
+{
+ "frozen_at": "2026-11-28T23:43:21.275663+08:00",
+ "note": "Held-out linking set frozen before any rule baseline, prompt or system configuration was written. Not to be opened or edited until the single final run.",
+ "sha256": {
+  "heldout.json": "f7583df06b5f246902d34bbaa9137905e888d85b88c4124c5da8c9be4a5d8c45",
+  "build_sets.py": "3a073147f143b7391fa4743a1c2344bdfc91dd07ca23f0c00ac5794adce391e1"
+ }
+}

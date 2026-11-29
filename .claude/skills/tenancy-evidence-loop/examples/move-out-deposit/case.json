@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.1",
+  "case_id": "demo-move-out-deposit",
+  "mode": "deposit-dispute",
+  "goal": "把 1800 元拟扣款拆成可核对项目，补齐入住基线、退租状态和费用明细后再逐项回应。",
+  "jurisdiction": {
+    "country_or_region": "待确认",
+    "city": "待确认",
+    "rules_verified_on": null,
+    "official_sources": []
+  },
+  "property": {
+    "label": "示例 B 房屋",
+    "share_copy_label": "示例 B 房屋",
+    "exact_address": null,
+    "exact_address_in_share_copy": false
+  },
+  "timeline": {
+    "tenancy_start": "2025-07-01",
+    "inspection_date": "2026-06-28",
+    "handover_date": "2026-06-30",
+    "response_deadline": "2026-07-08"
+  },
+  "sources": [
+    {
+      "id": "SRC-101",
+      "kind": "document",
+      "path": "input/checkin-inventory.txt",
+      "layer": "original",
+      "provenance": "synthetic signed check-in inventory extract",
+      "captured_or_received_at": "2025-07-01",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "记录客厅东墙既有划痕"
+    },
+    {
+      "id": "SRC-102",
+      "kind": "photo",
+      "path": "input/checkout-photo-notes.txt",
+      "layer": "original",
+      "provenance": "synthetic checkout photo observation notes",
+      "captured_or_received_at": "2026-06-28T16:00:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "需真实原图替换演示记录"
+    },
+    {
+      "id": "SRC-103",
+      "kind": "document",
+      "path": "input/deduction-statement.txt",
+      "layer": "original",
+      "provenance": "synthetic deduction statement",
+      "captured_or_received_at": "2026-07-03",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "只有总项目金额，无实际凭证"
+    },
+    {
+      "id": "SRC-104",
+      "kind": "message",
+      "path": "input/checkout-chat.txt",
+      "layer": "original",
+      "provenance": "synthetic chat export",
+      "captured_or_received_at": "2026-07-03T14:20:00+08:00",
+      "sha256": null,
+      "derived_from": null,
+      "notes": "承租人已请求明细"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-101",
+      "area": "客厅东墙",
+      "category": "surface-finish",
+      "observation": "入住清单记录两处旧划痕；退租观察记录显示原位置仍可见，附近另有三处浅色擦痕。现有材料不足以判断整面刷新是否必要或责任如何分配。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-101",
+        "SRC-102",
+        "SRC-103"
+      ],
+      "urgency": "routine",
+      "confidence": "medium",
+      "status": "disputed",
+      "requested_resolution": "请提供入住与退租可直接对照的原图、修复范围、计价方式及实际施工/付款凭证。",
+      "evidence_gaps": [
+        "缺少入住和退租同角度原图",
+        "缺少修复范围与实际票据",
+        "尚未核验当地对普通使用痕迹和费用折旧的规则"
+      ],
+      "next_actions": [
+        "整理入住和退租材料的同位置对照页",
+        "书面请求逐项明细并保留送达记录",
+        "收到凭证后仅对 ISS-101 更新结论"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "partial",
+        "time_anchor": "confirmed",
+        "notice": "confirmed",
+        "itemization": "partial",
+        "closure": "missing"
+      }
+    },
+    {
+      "id": "ISS-102",
+      "area": "厨房清洁",
+      "category": "cleaning",
+      "observation": "退租观察记录显示台面无明显残留物，水槽边缘有少量水渍；对方提出 600 元深度清洁，但未提供问题照片、项目清单或实际凭证。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-102",
+        "SRC-103",
+        "SRC-104"
+      ],
+      "urgency": "routine",
+      "confidence": "medium",
+      "status": "disputed",
+      "requested_resolution": "请说明具体未达标位置、清洁项目、费用计算与实际支出，并提供对应材料。",
+      "evidence_gaps": [
+        "缺少对方的退租检查照片和清洁票据"
+      ],
+      "next_actions": [
+        "把清洁问题与墙面问题分开沟通，避免只争论总金额"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "partial",
+        "baseline": "not-applicable",
+        "time_anchor": "confirmed",
+        "notice": "confirmed",
+        "itemization": "missing",
+        "closure": "missing"
+      }
+    }
+  ],
+  "communications": [
+    {
+      "id": "COM-101",
+      "date": "2026-07-03T14:20:00+08:00",
+      "channel": "chat",
+      "direction": "meeting",
+      "summary": "双方就 1800 元拟扣款交换意见；承租人请求逐项材料。",
+      "source_ref": "SRC-104"
+    }
+  ],
+  "assumptions": [
+    "示例没有真实照片与签字清单，不能据此判断责任。",
+    "回复期限为演示值，尚未按所在地官方规则核验。"
+  ],
+  "privacy": {
+    "share_copy_redactions": [
+      "exact_address",
+      "phone",
+      "email",
+      "id_number",
+      "access_code",
+      "unrelated_third_party"
+    ],
+    "consent_to_send": false
+  },
+  "workflow_track": "case-loop"
+}

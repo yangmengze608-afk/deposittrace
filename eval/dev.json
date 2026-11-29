@@ -1,0 +1,385 @@
+[
+ {
+  "id": "dev01",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "东屋纱窗清洗",
+    "amount": 60
+   },
+   {
+    "id": "ISS-2",
+    "area": "西屋纱窗清洗",
+    "amount": 60
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "入住说明：东屋是书房，西屋是卧室。"
+   ],
+   [
+    "M1-L2",
+    "退租检查：两扇纱窗积灰，待清洗。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "收据：睡觉那间的纱网清洗费60元已收。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "context": "M1-L1",
+    "cat": "alias"
+   }
+  }
+ },
+ {
+  "id": "dev02",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "外间椅套清洗",
+    "amount": 40
+   },
+   {
+    "id": "ISS-2",
+    "area": "里间椅套清洗",
+    "amount": 40
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "退租检查：里间椅套完好，外间椅套有污迹。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "收据草稿写外间椅套清洗40元，收款人已划掉并注明从未收款。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-1",
+    "kind": "void_or_unpaid",
+    "context": "",
+    "cat": "negation"
+   }
+  }
+ },
+ {
+  "id": "dev03",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "前阳台门维修",
+    "amount": 150
+   },
+   {
+    "id": "ISS-2",
+    "area": "后阳台门维修",
+    "amount": 150
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "门牌说明：编号F的门在前阳台，编号R的门在后阳台。"
+   ],
+   [
+    "M2-L1",
+    "维修收据：修门150元，已付清，未写编号。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "经办人签字补充：上一张维修收据对应的是编号F的门。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "context": "M1-L1",
+    "cat": "coref"
+   }
+  }
+ },
+ {
+  "id": "dev04",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "餐区桌布更换",
+    "amount": 50
+   },
+   {
+    "id": "ISS-2",
+    "area": "休息区桌布更换",
+    "amount": 50
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "退租检查：两块桌布都有烫痕。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "新增的是餐区桌布估价单，50元，尚未付费。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-1",
+    "kind": "quote",
+    "context": "",
+    "cat": "negation"
+   }
+  }
+ },
+ {
+  "id": "dev05",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "主卧吸顶灯更换",
+    "amount": 120
+   },
+   {
+    "id": "ISS-2",
+    "area": "次卧吸顶灯更换",
+    "amount": 120
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "退租检查：主卧和次卧吸顶灯都不亮。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "灯具店收据：吸顶灯1个，115元，已付款。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "context": "",
+    "cat": "ambiguous"
+   }
+  }
+ },
+ {
+  "id": "dev06",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "客厅墙面修补",
+    "amount": 400
+   },
+   {
+    "id": "ISS-2",
+    "area": "厨房油烟机清洗",
+    "amount": 150
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "扣款说明：客厅墙面修补400元，厨房油烟机清洗150元。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "物业收据：2026年2月物业费300元，已收。"
+   ],
+   [
+    "E1-L2",
+    "家政公司收据：油烟机拆洗150元，已收款。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "context": "",
+    "cat": "unrelated"
+   },
+   "E1-L2": {
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "context": "",
+    "cat": "explicit"
+   }
+  }
+ },
+ {
+  "id": "dev07",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "儿童房地板打蜡",
+    "amount": 200
+   },
+   {
+    "id": "ISS-2",
+    "area": "书房地板打蜡",
+    "amount": 200
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "入住清单：朝北的小间是儿童房，朝南的小间是书房。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "收据：朝南小间木地板打蜡200元，款已收。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "context": "M1-L1",
+    "cat": "alias"
+   }
+  }
+ },
+ {
+  "id": "dev08",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "洗衣机排水管更换",
+    "amount": 80
+   },
+   {
+    "id": "ISS-2",
+    "area": "冰箱隔板补配",
+    "amount": 60
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "退租检查：冰箱冷藏室隔板缺1块；洗衣机排水管老化。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "维修单：它的排水管已换新，收费80元，已付。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "context": "",
+    "cat": "coref"
+   }
+  }
+ },
+ {
+  "id": "dev09",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "卫生间镜柜更换",
+    "amount": 300
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "扣款说明：卫生间镜柜更换300元。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "收据：卫生间镜柜更换300元，已收款。"
+   ],
+   [
+    "E2-L1",
+    "收据：卫生间镜柜更换300元，已收款。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "context": "",
+    "cat": "explicit"
+   },
+   "E2-L1": {
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "context": "",
+    "cat": "duplicate"
+   }
+  }
+ },
+ {
+  "id": "dev10",
+  "issues": [
+   {
+    "id": "ISS-1",
+    "area": "大屋空调清洗",
+    "amount": 100
+   },
+   {
+    "id": "ISS-2",
+    "area": "小屋空调清洗",
+    "amount": 100
+   }
+  ],
+  "materials": [
+   [
+    "M1-L1",
+    "入住说明：大屋带阳台，小屋没有窗户。"
+   ]
+  ],
+  "evidence": [
+   [
+    "E1-L1",
+    "收据：带阳台那间的空调清洗100元，已收。"
+   ],
+   [
+    "E1-L2",
+    "另：没窗那间的空调清洗还没做，先报价100元。"
+   ]
+  ],
+  "gold": {
+   "E1-L1": {
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "context": "M1-L1",
+    "cat": "alias"
+   },
+   "E1-L2": {
+    "issue": "ISS-2",
+    "kind": "quote",
+    "context": "M1-L1",
+    "cat": "alias"
+   }
+  }
+ }
+]

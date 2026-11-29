@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "case_id": "your-case-id",
+  "last_updated_at": null,
+  "mode": "move-in",
+  "goal": "用一句话说明希望得到的结果",
+  "jurisdiction": {
+    "country_or_region": "待确认",
+    "city": "待确认",
+    "rules_verified_on": null,
+    "official_sources": []
+  },
+  "property": {
+    "label": "仅用于私有案件的房屋标签",
+    "share_copy_label": "分享版房屋标签",
+    "exact_address_in_share_copy": false
+  },
+  "timeline": {
+    "tenancy_start": null,
+    "inspection_date": null,
+    "handover_date": null,
+    "response_deadline": null
+  },
+  "sources": [],
+  "issues": [],
+  "communications": [],
+  "assumptions": [],
+  "privacy": {
+    "share_copy_redactions": [
+      "exact_address",
+      "phone",
+      "email",
+      "id_number",
+      "account_number",
+      "access_code",
+      "contact_id",
+      "unrelated_third_party"
+    ],
+    "consent_to_send": false
+  },
+  "workflow_track": "quick-aid"
+}

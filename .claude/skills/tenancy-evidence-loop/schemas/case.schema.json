@@ -1,0 +1,485 @@
+{
+  "title": "Tenancy Evidence Loop Case",
+  "description": "Versioned case data for residential tenancy handover, repair, deposit evidence and closure workflows.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "mode",
+    "goal",
+    "property",
+    "sources",
+    "issues",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "last_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workflow_track": {
+      "enum": [
+        "quick-aid",
+        "case-loop"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "move-in",
+        "move-out",
+        "repair",
+        "deposit-dispute"
+      ]
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jurisdiction": {
+      "type": "object",
+      "properties": {
+        "country_or_region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rules_verified_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "official_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "property": {
+      "type": "object",
+      "required": [
+        "label",
+        "exact_address_in_share_copy"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "share_copy_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exact_address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exact_address_in_share_copy": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "tenancy_start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inspection_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "handover_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "response_deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "path",
+          "layer",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SRC-[0-9]{3,}$"
+          },
+          "kind": {
+            "enum": [
+              "photo",
+              "video",
+              "document",
+              "message",
+              "receipt",
+              "inspection",
+              "note",
+              "audio",
+              "other"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "enum": [
+              "original",
+              "working",
+              "share"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "captured_or_received_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "derived_from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "category",
+          "observation",
+          "fact_type",
+          "source_refs",
+          "urgency",
+          "status",
+          "requested_resolution",
+          "evidence_gaps",
+          "next_actions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ISS-[0-9]{3,}$"
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "gas-combustion",
+              "electrical",
+              "water-moisture",
+              "structure",
+              "security-access",
+              "sanitation-pest",
+              "heating-cooling-ventilation",
+              "appliance",
+              "fixture-furniture",
+              "surface-finish",
+              "inventory-meter-key",
+              "cleaning",
+              "document-payment",
+              "other"
+            ]
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fact_type": {
+            "enum": [
+              "observed",
+              "user-reported",
+              "document-clause",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "urgency": {
+            "enum": [
+              "emergency",
+              "urgent",
+              "routine",
+              "cosmetic",
+              "unknown"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unknown"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "notified",
+              "scheduled",
+              "resolved",
+              "disputed",
+              "unknown"
+            ]
+          },
+          "requested_resolution": {
+            "type": "string"
+          },
+          "evidence_gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contract_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_coverage": {
+            "type": "object",
+            "required": [
+              "current_state",
+              "baseline",
+              "time_anchor",
+              "notice",
+              "itemization",
+              "closure"
+            ],
+            "properties": {
+              "current_state": {
+                "enum": [
+                  "confirmed",
+                  "partial",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              },
+              "baseline": {
+                "enum": [
+                  "confirmed",
+                  "partial",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              },
+              "time_anchor": {
+                "enum": [
+                  "confirmed",
+                  "partial",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              },
+              "notice": {
+                "enum": [
+                  "confirmed",
+                  "partial",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              },
+              "itemization": {
+                "enum": [
+                  "confirmed",
+                  "partial",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              },
+              "closure": {
+                "enum": [
+                  "confirmed",
+                  "partial",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "closure_evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "follow_up_on": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "closed_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "communications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "date",
+          "channel",
+          "direction",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^COM-[0-9]{3,}$"
+          },
+          "date": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "inbound",
+              "outbound",
+              "meeting",
+              "call"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "share_copy_redactions",
+        "consent_to_send"
+      ],
+      "properties": {
+        "share_copy_redactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consent_to_send": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

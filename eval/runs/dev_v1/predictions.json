@@ -1,0 +1,890 @@
+[
+ {
+  "case": "dev01",
+  "evidence_id": "E1-L1",
+  "text": "收据：睡觉那间的纱网清洗费60元已收。",
+  "gold": {
+   "issue": "ISS-2",
+   "kind": "paid_receipt",
+   "context": "M1-L1",
+   "cat": "alias"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "睡觉那间的纱网清洗费60元已收",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收\",\"context\":\"M1-L1\"}",
+    "latency_s": 10.12
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "睡觉那间的纱网清洗费60元已收",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收\",\"context\":\"M1-L1\"}",
+    "latency_s": 6.71
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "睡觉那间的纱网清洗费60元已收",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"睡觉那间的纱网清洗费60元已收\",\"context\":\"M1-L1\"}",
+    "latency_s": 6.71,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev02",
+  "evidence_id": "E1-L1",
+  "text": "收据草稿写外间椅套清洗40元，收款人已划掉并注明从未收款。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "void_or_unpaid",
+   "context": "",
+   "cat": "negation"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "void_or_unpaid",
+    "quote": "外间椅套",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "void_or_unpaid",
+    "quote": "外间椅套清洗40元",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"外间椅套清洗40元\",\"context\":\"\"}",
+    "latency_s": 5.18
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "void_or_unpaid",
+    "quote": "外间椅套清洗40元",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"外间椅套清洗40元\",\"context\":\"\"}",
+    "latency_s": 6.31
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "void_or_unpaid",
+    "quote": "外间椅套",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": "",
+    "latency_s": 0.0,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev03",
+  "evidence_id": "E1-L1",
+  "text": "经办人签字补充：上一张维修收据对应的是编号F的门。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "paid_receipt",
+   "context": "M1-L1",
+   "cat": "coref"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "编号F的门",
+    "context": "M2-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"编号F的门\",\"context\":\"M2-L1\"}",
+    "latency_s": 4.87
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "编号F的门",
+    "context": "M2-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"编号F的门\",\"context\":\"M2-L1\"}",
+    "latency_s": 5.38
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "编号F的门",
+    "context": "M2-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"编号F的门\",\"context\":\"M2-L1\"}",
+    "latency_s": 5.38,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev04",
+  "evidence_id": "E1-L1",
+  "text": "新增的是餐区桌布估价单，50元，尚未付费。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "quote",
+   "context": "",
+   "cat": "negation"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "quote",
+    "quote": "餐区桌布",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "quote",
+    "quote": "餐区桌布估价单，50元，尚未付费",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"quote\",\"quote\":\"餐区桌布估价单，50元，尚未付费\",\"context\":\"\"}",
+    "latency_s": 5.77
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "void_or_unpaid",
+    "quote": "餐区桌布估价单，50元，尚未付费",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"void_or_unpaid\",\"quote\":\"餐区桌布估价单，50元，尚未付费\",\"context\":\"\"}",
+    "latency_s": 6.37
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "quote",
+    "quote": "餐区桌布",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": "",
+    "latency_s": 0.0,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev05",
+  "evidence_id": "E1-L1",
+  "text": "灯具店收据：吸顶灯1个，115元，已付款。",
+  "gold": {
+   "issue": "NONE",
+   "kind": "paid_receipt",
+   "context": "",
+   "cat": "ambiguous"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "吸顶灯1个，115元，已付款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"paid_receipt\",\"quote\":\"吸顶灯1个，115元，已付款。\",\"context\":\"\"}",
+    "latency_s": 5.92
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "吸顶灯1个，115元，已付款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"paid_receipt\",\"quote\":\"吸顶灯1个，115元，已付款。\",\"context\":\"\"}",
+    "latency_s": 7.12
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "吸顶灯1个，115元，已付款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"paid_receipt\",\"quote\":\"吸顶灯1个，115元，已付款。\",\"context\":\"\"}",
+    "latency_s": 7.12,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev06",
+  "evidence_id": "E1-L1",
+  "text": "物业收据：2026年2月物业费300元，已收。",
+  "gold": {
+   "issue": "NONE",
+   "kind": "paid_receipt",
+   "context": "",
+   "cat": "unrelated"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}",
+    "latency_s": 4.49
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}",
+    "latency_s": 4.16
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"NONE\",\"kind\":\"not_payment\",\"quote\":\"\",\"context\":\"\"}",
+    "latency_s": 4.16,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev06",
+  "evidence_id": "E1-L2",
+  "text": "家政公司收据：油烟机拆洗150元，已收款。",
+  "gold": {
+   "issue": "ISS-2",
+   "kind": "paid_receipt",
+   "context": "",
+   "cat": "explicit"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L2",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "油烟机",
+    "context": "",
+    "source": "rule",
+    "gate": [
+     "object_match"
+    ],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "油烟机拆洗150元，已收款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"油烟机拆洗150元，已收款。\",\"context\":\"\"}",
+    "latency_s": 5.54
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "油烟机拆洗150元，已收款",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"油烟机拆洗150元，已收款\",\"context\":\"\"}",
+    "latency_s": 6.52
+   },
+   "system": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "油烟机拆洗150元，已收款",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"油烟机拆洗150元，已收款\",\"context\":\"\"}",
+    "latency_s": 6.52,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev07",
+  "evidence_id": "E1-L1",
+  "text": "收据：朝南小间木地板打蜡200元，款已收。",
+  "gold": {
+   "issue": "ISS-2",
+   "kind": "paid_receipt",
+   "context": "M1-L1",
+   "cat": "alias"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "朝南小间木地板打蜡200元，款已收",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"朝南小间木地板打蜡200元，款已收\",\"context\":\"M1-L1\"}",
+    "latency_s": 6.66
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "朝南小间木地板打蜡200元，款已收",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"朝南小间木地板打蜡200元，款已收\",\"context\":\"M1-L1\"}",
+    "latency_s": 7.79
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-2",
+    "kind": "paid_receipt",
+    "quote": "朝南小间木地板打蜡200元，款已收",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"paid_receipt\",\"quote\":\"朝南小间木地板打蜡200元，款已收\",\"context\":\"M1-L1\"}",
+    "latency_s": 7.79,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev08",
+  "evidence_id": "E1-L1",
+  "text": "维修单：它的排水管已换新，收费80元，已付。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "paid_receipt",
+   "context": "",
+   "cat": "coref"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "排水管",
+    "context": "",
+    "source": "rule",
+    "gate": [
+     "object_match"
+    ],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "排水管已换新，收费80元，已付",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"排水管已换新，收费80元，已付\",\"context\":\"\"}",
+    "latency_s": 5.67
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "排水管已换新，收费80元，已付",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"排水管已换新，收费80元，已付\",\"context\":\"\"}",
+    "latency_s": 8.89
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "排水管已换新，收费80元，已付",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"排水管已换新，收费80元，已付\",\"context\":\"\"}",
+    "latency_s": 8.89,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev09",
+  "evidence_id": "E1-L1",
+  "text": "收据：卫生间镜柜更换300元，已收款。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "paid_receipt",
+   "context": "",
+   "cat": "explicit"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜更换300元，已收款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"卫生间镜柜更换300元，已收款。\",\"context\":\"\"}",
+    "latency_s": 7.16
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜更换300元，已收款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"卫生间镜柜更换300元，已收款。\",\"context\":\"\"}",
+    "latency_s": 13.57
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": "",
+    "latency_s": 0.0,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev09",
+  "evidence_id": "E2-L1",
+  "text": "收据：卫生间镜柜更换300元，已收款。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "paid_receipt",
+   "context": "",
+   "cat": "duplicate"
+  },
+  "duplicate_of": "E1-L1",
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E2-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E2-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E2-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜更换300元，已收款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"卫生间镜柜更换300元，已收款。\",\"context\":\"\"}",
+    "latency_s": 8.95
+   },
+   "spark_guided": {
+    "evidence_id": "E2-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜更换300元，已收款。",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"卫生间镜柜更换300元，已收款。\",\"context\":\"\"}",
+    "latency_s": 11.91
+   },
+   "system": {
+    "evidence_id": "E2-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "卫生间镜柜",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": "",
+    "latency_s": 0.0,
+    "duplicate_flag": true
+   }
+  }
+ },
+ {
+  "case": "dev10",
+  "evidence_id": "E1-L1",
+  "text": "收据：带阳台那间的空调清洗100元，已收。",
+  "gold": {
+   "issue": "ISS-1",
+   "kind": "paid_receipt",
+   "context": "M1-L1",
+   "cat": "alias"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L1",
+    "issue": "NONE",
+    "kind": "paid_receipt",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "带阳台那间的空调清洗100元，已收",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"带阳台那间的空调清洗100元，已收\",\"context\":\"\"}",
+    "latency_s": 11.91
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "带阳台那间的空调清洗100元，已收。",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"带阳台那间的空调清洗100元，已收。\",\"context\":\"M1-L1\"}",
+    "latency_s": 14.26
+   },
+   "system": {
+    "evidence_id": "E1-L1",
+    "issue": "ISS-1",
+    "kind": "paid_receipt",
+    "quote": "带阳台那间的空调清洗100元，已收。",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-1\",\"kind\":\"paid_receipt\",\"quote\":\"带阳台那间的空调清洗100元，已收。\",\"context\":\"M1-L1\"}",
+    "latency_s": 14.26,
+    "duplicate_flag": false
+   }
+  }
+ },
+ {
+  "case": "dev10",
+  "evidence_id": "E1-L2",
+  "text": "另：没窗那间的空调清洗还没做，先报价100元。",
+  "gold": {
+   "issue": "ISS-2",
+   "kind": "quote",
+   "context": "M1-L1",
+   "cat": "alias"
+  },
+  "duplicate_of": null,
+  "arms": {
+   "skill_only": {
+    "evidence_id": "E1-L2",
+    "issue": "NONE",
+    "kind": "not_payment",
+    "quote": "",
+    "context": "",
+    "source": "skill_only",
+    "gate": [],
+    "raw": ""
+   },
+   "rule": {
+    "evidence_id": "E1-L2",
+    "issue": "NONE",
+    "kind": "quote",
+    "quote": "",
+    "context": "",
+    "source": "rule",
+    "gate": [],
+    "raw": ""
+   },
+   "spark_plain": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "quote",
+    "quote": "没窗那间的空调清洗还没做，先报价100元",
+    "context": "M1-L1",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"quote\",\"quote\":\"没窗那间的空调清洗还没做，先报价100元\",\"context\":\"[M1-L1]\"}",
+    "latency_s": 11.65
+   },
+   "spark_guided": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "quote",
+    "quote": "没窗那间的空调清洗还没做，先报价100元",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"quote\",\"quote\":\"没窗那间的空调清洗还没做，先报价100元\",\"context\":\"\"}",
+    "latency_s": 12.73
+   },
+   "system": {
+    "evidence_id": "E1-L2",
+    "issue": "ISS-2",
+    "kind": "quote",
+    "quote": "没窗那间的空调清洗还没做，先报价100元",
+    "context": "",
+    "source": "spark",
+    "gate": [],
+    "raw": "{\"issue\":\"ISS-2\",\"kind\":\"quote\",\"quote\":\"没窗那间的空调清洗还没做，先报价100元\",\"context\":\"\"}",
+    "latency_s": 12.73,
+    "duplicate_flag": false
+   }
+  }
+ }
+]

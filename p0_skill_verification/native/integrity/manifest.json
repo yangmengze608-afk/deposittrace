@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1",
+  "case_id": "move-out-demo",
+  "collected_at": "2026-11-28T15:40:40Z",
+  "input_root": "originals",
+  "input_root_label": "originals",
+  "input_scope": "directory",
+  "algorithm": "SHA-256",
+  "statement": "Hash equality indicates identical bytes; it does not establish truth, authorship, responsibility, or legal admissibility.",
+  "summary": {
+    "files_hashed": 4,
+    "bytes_hashed": 704,
+    "duplicate_groups": 0,
+    "skipped_or_error": 0
+  },
+  "files": [
+    {
+      "relative_path": "checkin-inventory.txt",
+      "size_bytes": 148,
+      "modified_utc": "2026-11-28T15:40:31Z",
+      "sha256": "832ddc6f8e3258b2e1a075887d01879fd6eb8ca6fabb1c5611ba0389ec1d8157",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "checkout-chat.txt",
+      "size_bytes": 183,
+      "modified_utc": "2026-11-28T15:40:31Z",
+      "sha256": "998a132a62e480eccf1a923e9ae2f629c12e0a2a24fbc1d42f7ed3b12b3d7920",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "checkout-photo-notes.txt",
+      "size_bytes": 201,
+      "modified_utc": "2026-11-28T15:40:31Z",
+      "sha256": "f7fc0c6cd94f8563c22f8d80026b759b7daa5c519f125a1a8726bbaf9c822800",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    },
+    {
+      "relative_path": "deduction-statement.txt",
+      "size_bytes": 172,
+      "modified_utc": "2026-11-28T15:40:31Z",
+      "sha256": "aa410a20515a728350e33d2b36e19a8fa1a0ee9dfe8ca51b6dafca2ea3074ba0",
+      "suffix": ".txt",
+      "content_class": "document",
+      "duplicate_group": ""
+    }
+  ],
+  "skipped": []
+}

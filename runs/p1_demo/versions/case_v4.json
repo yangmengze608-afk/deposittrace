@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.1",
+  "case_id": "demo-deposittrace",
+  "last_updated_at": "2026-11-29T11:16:13+08:00",
+  "workflow_track": "case-loop",
+  "mode": "deposit-dispute",
+  "goal": "把 670 元拟扣款逐项对上入住基线、退租记录和实际付款凭证，再逐项回应。",
+  "jurisdiction": {
+    "country_or_region": "待确认",
+    "city": "待确认",
+    "rules_verified_on": null,
+    "official_sources": []
+  },
+  "property": {
+    "label": "演示房屋",
+    "share_copy_label": "演示房屋",
+    "exact_address": null,
+    "exact_address_in_share_copy": false
+  },
+  "timeline": {
+    "tenancy_start": "2025-03-01",
+    "inspection_date": "2026-02-28",
+    "handover_date": "2026-02-28",
+    "response_deadline": "2026-03-15"
+  },
+  "sources": [
+    {
+      "id": "SRC-001",
+      "kind": "document",
+      "path": "materials/checkin.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material (入住交接单（双方签字）)",
+      "captured_or_received_at": "2025-03-01",
+      "sha256": "f67dd044a2033dd8bd5dc0a59c0a45b289dc0309cf49f52518378ff066b347b4",
+      "derived_from": null,
+      "notes": "入住交接单（双方签字）",
+      "x_doc_id": "M1"
+    },
+    {
+      "id": "SRC-002",
+      "kind": "inspection",
+      "path": "materials/checkout.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material (退租检查记录（房东填写）)",
+      "captured_or_received_at": "2026-02-28",
+      "sha256": "d278b83d903fc21f00183d85e824cf41ebf209111d4f6139c102032d26a9593d",
+      "derived_from": null,
+      "notes": "退租检查记录（房东填写）",
+      "x_doc_id": "M2"
+    },
+    {
+      "id": "SRC-003",
+      "kind": "document",
+      "path": "materials/deduction.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material (押金扣款明细)",
+      "captured_or_received_at": "2026-03-01",
+      "sha256": "6e72bfc02d1b18d0655a8f0aa2de4464b2390a2cc502475143324303cb3cbd45",
+      "derived_from": null,
+      "notes": "押金扣款明细",
+      "x_doc_id": "M3"
+    },
+    {
+      "id": "SRC-004",
+      "kind": "message",
+      "path": "materials/chat.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material (微信聊天摘录)",
+      "captured_or_received_at": "2026-03-01T20:00:00+08:00",
+      "sha256": "0d37194cdf0dc9838fd987c27b1c91bd5d6adcbed673f2493297b5c55b6c7553",
+      "derived_from": null,
+      "notes": "微信聊天摘录",
+      "x_doc_id": "M4"
+    },
+    {
+      "id": "SRC-105",
+      "kind": "receipt",
+      "path": "incoming/01_receipt.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material received after move-out (DepositTrace)",
+      "captured_or_received_at": "2026-11-29T11:14:13+08:00",
+      "sha256": "94da49f728c37ef69a2e924396f771374edf310ef81bac4eaf42b498d53c8faf",
+      "derived_from": null,
+      "notes": "关联：ISS-002",
+      "x_doc_id": "E1"
+    },
+    {
+      "id": "SRC-106",
+      "kind": "receipt",
+      "path": "incoming/02_receipt_forwarded.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material received after move-out (DepositTrace)",
+      "captured_or_received_at": "2026-11-29T11:15:39+08:00",
+      "sha256": "bd9dae9a9fd31c96cb1f2ee822d3ed4d2c1c33fc313bdb17478cc983283890cb",
+      "derived_from": null,
+      "notes": "关联：ISS-001",
+      "x_doc_id": "E2"
+    },
+    {
+      "id": "SRC-107",
+      "kind": "document",
+      "path": "incoming/03_wall_quote.txt",
+      "layer": "original",
+      "provenance": "synthetic demo material received after move-out (DepositTrace)",
+      "captured_or_received_at": "2026-11-29T11:16:13+08:00",
+      "sha256": "e5625eccf88957f78b72d278dcadbe6d1f4374e13cc4f1c87d877a3d8b3aad02",
+      "derived_from": null,
+      "notes": "关联：ISS-003",
+      "x_doc_id": "E3"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-001",
+      "area": "东屋纱窗清洗",
+      "category": "cleaning",
+      "observation": "入住时两间纱窗完好（M1）；退租检查记录东屋纱窗积灰（M2）；扣款 60 元（M3）。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-106"
+      ],
+      "urgency": "routine",
+      "confidence": "medium",
+      "status": "open",
+      "requested_resolution": "请提供东屋纱窗清洗的实际付款凭证。",
+      "evidence_gaps": [
+        "缺少实际付款凭证（收据或发票）",
+        "SRC-106 与已登记凭证重复（E1-L1），不重复计入金额。"
+      ],
+      "next_actions": [
+        "收到凭证后只更新本条"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "confirmed",
+        "time_anchor": "confirmed",
+        "notice": "partial",
+        "itemization": "missing",
+        "closure": "missing"
+      }
+    },
+    {
+      "id": "ISS-002",
+      "area": "西屋纱窗清洗",
+      "category": "cleaning",
+      "observation": "入住时两间纱窗完好（M1）；退租检查记录西屋纱窗积灰（M2）；扣款 60 元（M3）。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-105"
+      ],
+      "urgency": "routine",
+      "confidence": "medium",
+      "status": "open",
+      "requested_resolution": "请提供西屋纱窗清洗的实际付款凭证。",
+      "evidence_gaps": [],
+      "next_actions": [
+        "收到凭证后只更新本条"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "confirmed",
+        "time_anchor": "confirmed",
+        "notice": "partial",
+        "itemization": "confirmed",
+        "closure": "missing"
+      }
+    },
+    {
+      "id": "ISS-003",
+      "area": "客厅东墙修补重刷",
+      "category": "surface-finish",
+      "observation": "入住交接单已记录东墙约10厘米旧划痕（M1）；退租检查记录同一划痕及两处浅色擦痕（M2）；扣款 400 元（M3）。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-107"
+      ],
+      "urgency": "routine",
+      "confidence": "medium",
+      "status": "disputed",
+      "requested_resolution": "入住交接单已记录同位置约10厘米旧划痕；请说明新增擦痕的位置和范围，并提供整面重刷的实际施工与付款凭证。",
+      "evidence_gaps": [
+        "缺少实际付款凭证（收据或发票）",
+        "入住时已有同位置划痕，需同角度照片对照",
+        "SRC-107 是报价/估价，不是实际付款凭证。"
+      ],
+      "next_actions": [
+        "收到凭证后只更新本条"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "partial",
+        "time_anchor": "confirmed",
+        "notice": "partial",
+        "itemization": "missing",
+        "closure": "missing"
+      }
+    },
+    {
+      "id": "ISS-004",
+      "area": "厨房油烟机清洗",
+      "category": "cleaning",
+      "observation": "入住时油烟机正常（M1）；退租检查记录油污较多（M2）；扣款 150 元（M3）。",
+      "fact_type": "observed",
+      "source_refs": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003"
+      ],
+      "urgency": "routine",
+      "confidence": "medium",
+      "status": "open",
+      "requested_resolution": "请提供油烟机清洗的实际付款凭证与计价依据。",
+      "evidence_gaps": [
+        "缺少实际付款凭证（收据或发票）"
+      ],
+      "next_actions": [
+        "收到凭证后只更新本条"
+      ],
+      "contract_refs": [],
+      "evidence_coverage": {
+        "current_state": "confirmed",
+        "baseline": "confirmed",
+        "time_anchor": "confirmed",
+        "notice": "partial",
+        "itemization": "missing",
+        "closure": "missing"
+      }
+    }
+  ],
+  "communications": [
+    {
+      "id": "COM-001",
+      "date": "2026-03-01T20:00:00+08:00",
+      "channel": "chat",
+      "direction": "meeting",
+      "summary": "租客请求逐项收据；房东称纱窗收据回头提供。",
+      "source_ref": "SRC-004"
+    },
+    {
+      "id": "COM-002",
+      "date": "2026-03-02T09:30:00+08:00",
+      "channel": "chat",
+      "direction": "outbound",
+      "summary": "租客书面回复：客厅东墙约10厘米划痕已记录在入住交接单上，对整面重刷 400 元有异议；其余各项请先提供实际付款凭证。",
+      "source_ref": null
+    }
+  ],
+  "assumptions": [
+    "全部为合成演示材料，不对应真实房屋或当事人。",
+    "不判断责任与扣款是否合法；回复期限为演示值，未按当地规则核验。"
+  ],
+  "privacy": {
+    "share_copy_redactions": [
+      "exact_address",
+      "phone",
+      "email",
+      "id_number",
+      "access_code",
+      "unrelated_third_party"
+    ],
+    "consent_to_send": false
+  }
+}
