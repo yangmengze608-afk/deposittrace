@@ -79,7 +79,7 @@
   ".claude/skills/tenancy-evidence-loop/templates/quick-brief.md": "0dac45a2437e58fc8c8c334c56c7e2d91ef603e4c9f6f0df880d9366b364660f",
   ".claude/skills/tenancy-evidence-loop/tests/test_scripts.py": "8427f19f82bb302f35d74219f6def2bce1d365c50c94ad185e64de70006fcbf9",
   ".gitignore": "f355eb138ca8140d3a3c300d92850e6b1b8ebcc42df6ede3c1fdf9f552b79249",
-  "README.md": "8edfd8318b4baf6889495cfe0f03167dd7567cbb8bd1cbd6a635494cec345811",
+  "README.md": "a3af4ef3917eed49efae9bb349d86c9e275a5e3610666bdaf48be7c83db1a27c",
   "REPRODUCE.md": "c3354a28b4c94d5162c1171a68c3d2fd7b5a2a789338de61fb2359f121a64487",
   "THIRD_PARTY_NOTICES.md": "ca2cad304c313a0b855ef8ef992692494efed323740190207884cb632a299816",
   "cases/demo/dossier.json": "88d99289614183ae5f9d68a29964db7ed68c8a1c58b03d4c7dbaccd6efcdda7c",
